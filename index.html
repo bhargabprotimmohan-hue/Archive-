@@ -2769,74 +2769,92 @@
       renderAll();
     }
 
+        function sbHeaders(extra) {
+      const key = SUPABASE_CONFIG.anonKey.trim();
+      const h = {
+        'apikey': key,
+        'Content-Type': 'application/json'
+      };
+      if (key.startsWith('eyJ')) {
+        h['Authorization'] = 'Bearer ' + key;
+      }
+      return Object.assign(h, extra || {});
+    }
+
+    function sbEndpoint(query) {
+      const base = SUPABASE_CONFIG.url.trim().replace(/\/+$/, '');
+      return base + '/rest/v1/archive_state' + (query || '');
+    }
+
+    async function pullStateFromSupabase() {
+      const res = await fetch(sbEndpoint('?id=eq.main&select=data'), {
+        method: 'GET',
+        headers: sbHeaders()
+      });
+      if (!res.ok) {
+        const msg = await res.text().catch(() => res.statusText);
+        throw new Error('HTTP ' + res.status + ': ' + msg);
+      }
+      const rows = await res.json();
+      return Array.isArray(rows) && rows.length > 0 ? rows[0].data : null;
+    }
+
+    async function upsertStateToSupabase(payload) {
+      const res = await fetch(sbEndpoint('?on_conflict=id'), {
+        method: 'POST',
+        headers: sbHeaders({ 'Prefer': 'resolution=merge-duplicates,return=minimal' }),
+        body: JSON.stringify({
+          id: 'main',
+          data: payload,
+          updated_at: new Date().toISOString()
+        })
+      });
+      if (!res.ok) {
+        const msg = await res.text().catch(() => res.statusText);
+        throw new Error('HTTP ' + res.status + ': ' + msg);
+      }
+    }
+
     function pushStateToSupabase() {
-      if (!sbClient || !sbReady) return;
+      if (!sbReady) return;
       if (sbSyncTimer) clearTimeout(sbSyncTimer);
       sbSyncTimer = setTimeout(async () => {
         try {
-          await sbClient
-            .from('archive_state')
-            .upsert({ id: 'main', data: getSharedPayload(), updated_at: new Date().toISOString() });
+          await upsertStateToSupabase(getSharedPayload());
         } catch (err) {
           console.warn('Supabase sync failed:', err);
+          showToast('Cloud save failed: ' + (err.message || 'network error'));
         }
       }, 250);
-    }
-
-    function loadSupabaseScript() {
-      return new Promise((resolve, reject) => {
-        if (window.supabase && window.supabase.createClient) return resolve();
-        const urls = [
-          'https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js',
-          'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js'
-        ];
-        let idx = 0;
-        function tryNext() {
-          if (idx >= urls.length) return reject(new Error('Could not load Supabase SDK'));
-          const s = document.createElement('script');
-          s.src = urls[idx++];
-          s.async = true;
-          s.onload = () => (window.supabase && window.supabase.createClient) ? resolve() : tryNext();
-          s.onerror = tryNext;
-          document.head.appendChild(s);
-        }
-        tryNext();
-      });
     }
 
     async function initSupabaseSync() {
       if (!hasSupabaseKeys()) return;
       try {
-        await loadSupabaseScript();
-        sbClient = window.supabase.createClient(SUPABASE_CONFIG.url, SUPABASE_CONFIG.anonKey);
-        const { data, error } = await sbClient
-          .from('archive_state')
-          .select('data')
-          .eq('id', 'main')
-          .maybeSingle();
-
-        if (!error && data && data.data) {
-          applySharedPayload(data.data);
-        } else if (!error && !data) {
-          await sbClient.from('archive_state').upsert({ id: 'main', data: getSharedPayload(), updated_at: new Date().toISOString() });
+        const remoteData = await pullStateFromSupabase();
+        if (remoteData && typeof remoteData === 'object') {
+          applySharedPayload(remoteData);
+        } else {
+          await upsertStateToSupabase(getSharedPayload());
         }
         sbReady = true;
-
-        // Live Realtime updates across all squad devices
-        sbClient
-          .channel('gangleaders-live')
-          .on('postgres_changes', { event: '*', schema: 'public', table: 'archive_state', filter: 'id=eq.main' }, payload => {
-            if (payload && payload.new && payload.new.data) {
-              applySharedPayload(payload.new.data);
-            }
-          })
-          .subscribe();
-
         showToast('Live cloud sync connected (Supabase).');
+
+        setInterval(async () => {
+          if (document.hidden || !sbReady) return;
+          try {
+            const latest = await pullStateFromSupabase();
+            if (latest && typeof latest === 'object') {
+              applySharedPayload(latest);
+            }
+          } catch (e) {}
+        }, 12000);
       } catch (err) {
         console.warn('Supabase init fallback to localStorage:', err);
+        showToast('Supabase error: ' + (err.message || 'check keys/SQL'));
       }
     }
+    
 
     function saveState() {
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
