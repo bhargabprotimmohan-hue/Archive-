@@ -1,0 +1,5104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Gangleaders — Private Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* Taste Skill 2.6 Editorial Monograph System
+       Light source: upper-left daylight. One focal accent (vermilion), ink at 3 strengths, hairline rules at 12% ink. */
+    :root {
+      --bg: #F6F3EC;
+      --surface: #FBF9F4;
+      --surface-quiet: #EFEAE0;
+      --ink: #171512;
+      --ink-2: #575148;
+      --ink-3: #8A8377;
+      --rule: rgba(23, 21, 18, 0.12);
+      --rule-strong: rgba(23, 21, 18, 0.28);
+      --accent: #B83B28;
+      --accent-soft: rgba(184, 59, 40, 0.10);
+      --shadow-contact: 0 3px 6px rgba(23, 21, 18, 0.08);
+      --shadow-ambient: 0 22px 48px rgba(23, 21, 18, 0.10);
+      --radius: 8px;
+      --radius-inner: 4px;
+      --font-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    body.night-print {
+      --bg: #131210;
+      --surface: #1B1916;
+      --surface-quiet: #24211D;
+      --ink: #F2EDE4;
+      --ink-2: #B0A89B;
+      --ink-3: #7A7368;
+      --rule: rgba(242, 237, 228, 0.12);
+      --rule-strong: rgba(242, 237, 228, 0.28);
+      --accent: #DF5A45;
+      --accent-soft: rgba(223, 90, 69, 0.16);
+      --shadow-contact: 0 4px 10px rgba(0, 0, 0, 0.35);
+      --shadow-ambient: 0 24px 54px rgba(0, 0, 0, 0.45);
+    }
+
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    button, input, textarea, select {
+      font: inherit;
+      color: inherit;
+    }
+
+    button { cursor: pointer; }
+
+    /* Top Header: Brand outside menu, clean 15px links at native spacing */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: color-mix(in srgb, var(--bg) 92%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .header-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 14px clamp(18px, 4vw, 48px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .brand-link {
+      font-family: var(--font-serif);
+      font-size: 26px;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: 8px 12px;
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--ink-2);
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .tab-btn:hover { color: var(--ink); }
+
+    .tab-btn.active {
+      color: var(--ink);
+      border-bottom-color: var(--accent);
+      font-weight: 600;
+    }
+
+    .tab-count {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-3);
+    }
+
+    .tab-btn.active .tab-count { color: var(--accent); }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .member-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 6px 5px 8px;
+      border: 1px solid var(--rule);
+      border-radius: 99px;
+      background: var(--surface);
+    }
+
+    .member-avatar {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--surface-quiet);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      display: grid;
+      place-items: center;
+    }
+
+    .member-pill.signed-in .member-avatar {
+      background: var(--accent);
+      color: #FBF9F4;
+    }
+
+    .member-name {
+      font-size: 13px;
+      font-weight: 600;
+      max-width: 110px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .member-role {
+      display: none;
+    }
+
+    /* Buttons: restrained, crisp */
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid var(--rule);
+      border-radius: 99px;
+      padding: 6px 13px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink);
+      transition: border-color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--rule-strong);
+      background: var(--surface);
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: var(--bg);
+      border: 1px solid var(--ink);
+      border-radius: 99px;
+      padding: 10px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      transition: opacity 0.16s ease, transform 0.14s ease;
+    }
+
+    .btn-primary:hover { opacity: 0.88; transform: translateY(-1px); }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #FBF9F4;
+      border: 1px solid var(--accent);
+      border-radius: 99px;
+      padding: 10px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      transition: opacity 0.16s ease, transform 0.14s ease;
+    }
+
+    .btn-accent:hover { opacity: 0.9; transform: translateY(-1px); }
+
+    /* Main Editorial Container */
+    .page-main {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: clamp(28px, 4.5vw, 56px) clamp(18px, 4vw, 48px) 72px;
+    }
+
+    /* Type-Led Opening (Scale contrast >= 6x, generous negative space) */
+    .opening-band {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.75fr);
+      gap: clamp(24px, 4vw, 60px);
+      align-items: end;
+      padding-bottom: clamp(28px, 4vw, 44px);
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: clamp(28px, 4vw, 40px);
+    }
+
+    .opening-title {
+      font-family: var(--font-serif);
+      font-size: clamp(3.1rem, 7vw, 5.4rem);
+      font-weight: 400;
+      line-height: 0.94;
+      letter-spacing: -0.03em;
+      margin: 0 0 18px;
+      margin-left: -0.04em; /* Optical alignment */
+    }
+
+    .opening-title em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .opening-lead {
+      font-size: 16.5px;
+      color: var(--ink-2);
+      max-width: 48ch;
+      margin: 0 0 24px;
+    }
+
+    .opening-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Quiet Principal Sir Colophon Strip */
+    .principal-card {
+      padding: 18px 20px;
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .principal-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .principal-seal {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1.5px solid var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .principal-title {
+      font-size: 14px;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .principal-sub {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-3);
+      margin: 1px 0 0;
+    }
+
+    .principal-decree {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 19px;
+      line-height: 1.3;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    .principal-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-3);
+      padding-top: 8px;
+      border-top: 1px solid var(--rule);
+    }
+
+    /* Views */
+    .view-panel { display: none; }
+    .view-panel.active { display: block; }
+
+    /* Controls Bar */
+    .controls-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    .filter-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      background: transparent;
+      border: 1px solid var(--rule);
+      border-radius: 99px;
+      padding: 6px 14px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-2);
+      transition: all 0.15s ease;
+    }
+
+    .chip:hover {
+      border-color: var(--rule-strong);
+      color: var(--ink);
+    }
+
+    .chip.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--bg);
+    }
+
+    .search-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .input-field {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 99px;
+      padding: 8px 15px;
+      font-size: 13.5px;
+      color: var(--ink);
+      outline: none;
+    }
+
+    .input-field:focus { border-color: var(--ink); }
+
+    /* Asymmetric Editorial Gallery (One dominant lead photograph + quieter secondary pair) */
+    .memory-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: clamp(22px, 3vw, 36px);
+    }
+
+    .memory-card {
+      grid-column: span 6;
+      display: flex;
+      flex-direction: column;
+      background: transparent;
+      transition: transform 0.25s ease;
+    }
+
+    /* Dominant Focal Photograph for first memory */
+    .memory-grid:not(.scrapbook-mode) .memory-card:first-child {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(280px, 0.85fr);
+      gap: clamp(20px, 3vw, 44px);
+      align-items: center;
+      padding-bottom: clamp(24px, 3.5vw, 40px);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .memory-grid:not(.scrapbook-mode) .memory-card:first-child .memory-title {
+      font-size: clamp(2rem, 3.4vw, 2.8rem);
+      line-height: 1.04;
+    }
+
+    .memory-grid:not(.scrapbook-mode) .memory-card:first-child .memory-caption {
+      font-size: 16px;
+    }
+
+    /* Scrapbook Mode: Tactile Print Cards */
+    .memory-grid.scrapbook-mode .memory-card {
+      grid-column: span 4;
+      background: var(--surface);
+      padding: 12px 12px 18px;
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-inner);
+      box-shadow: var(--shadow-contact), var(--shadow-ambient);
+    }
+
+    .memory-photo-btn {
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: none;
+      background: var(--surface-quiet);
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-contact), var(--shadow-ambient);
+      position: relative;
+    }
+
+    .memory-photo-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .memory-card:hover .memory-photo-btn img {
+      transform: scale(1.03);
+    }
+
+    .memory-body {
+      padding: 16px 2px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .memory-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-3);
+    }
+
+    .memory-title {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      font-weight: 400;
+      line-height: 1.12;
+      letter-spacing: -0.015em;
+      margin: 2px 0 4px;
+    }
+
+    .memory-caption {
+      font-size: 14.5px;
+      color: var(--ink-2);
+      margin: 0;
+      flex: 1;
+    }
+
+    .memory-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 14px;
+      margin-top: 8px;
+      border-top: 1px solid var(--rule);
+      flex-wrap: wrap;
+    }
+
+    .reaction-strip {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .react-pill {
+      background: transparent;
+      border: 1px solid var(--rule);
+      border-radius: 99px;
+      padding: 4px 11px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-2);
+      transition: all 0.14s ease;
+    }
+
+    .react-pill:hover, .react-pill.reacted {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    /* Two-column Editorial Workspace for Notes, Quotes, Polls, Capsule */
+    .split-layout {
+      display: grid;
+      grid-template-columns: minmax(280px, 0.85fr) minmax(0, 1.45fr);
+      gap: clamp(24px, 4vw, 48px);
+      align-items: start;
+    }
+
+    .panel-box {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+
+    .panel-box h2 {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      font-weight: 400;
+      line-height: 1.1;
+      margin: 0 0 8px;
+    }
+
+    .panel-desc {
+      font-size: 14px;
+      color: var(--ink-2);
+      margin: 0 0 18px;
+    }
+
+    .form-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .field-label {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-2);
+    }
+
+    .field-label input,
+    .field-label textarea,
+    .field-label select {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-inner);
+      padding: 10px 12px;
+      font-size: 14px;
+      color: var(--ink);
+    }
+
+    .field-label input:focus,
+    .field-label textarea:focus,
+    .field-label select:focus {
+      outline: none;
+      border-color: var(--ink);
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      color: var(--ink-2);
+      cursor: pointer;
+    }
+
+    /* Quiet Hairline Lists (Notes, Quotes, Polls, Capsules) */
+    .notes-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .note-card {
+      padding: 22px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .note-card:first-child { padding-top: 4px; }
+
+    .note-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-3);
+      margin-bottom: 10px;
+    }
+
+    .note-stamp {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .note-text {
+      font-size: 16.5px;
+      line-height: 1.5;
+      margin: 0 0 14px;
+      white-space: pre-wrap;
+    }
+
+    .note-veiled {
+      filter: blur(7px);
+      user-select: none;
+      cursor: pointer;
+      transition: filter 0.2s ease;
+    }
+
+    .note-veiled.revealed { filter: none; user-select: text; }
+
+    .note-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* Quotes */
+    .featured-quote {
+      padding: clamp(24px, 4vw, 38px) 0;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 32px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .featured-quote blockquote {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(1.8rem, 3.6vw, 2.75rem);
+      line-height: 1.15;
+      max-width: 34ch;
+    }
+
+    .featured-quote-attr {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-3);
+      margin-top: 12px;
+    }
+
+    .quote-card {
+      padding: 20px 0;
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .quote-card:first-child { padding-top: 4px; }
+
+    .quote-card p {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      line-height: 1.25;
+      margin: 0 0 6px;
+    }
+
+    /* Polls */
+    .poll-card {
+      padding: 24px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .poll-card:first-child { padding-top: 4px; }
+
+    .poll-card h3 {
+      font-family: var(--font-serif);
+      font-size: 26px;
+      font-weight: 400;
+      line-height: 1.18;
+      margin: 0 0 16px;
+    }
+
+    .poll-option {
+      width: 100%;
+      text-align: left;
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-inner);
+      padding: 12px 14px;
+      margin-bottom: 8px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: border-color 0.15s ease;
+    }
+
+    .poll-option:hover { border-color: var(--rule-strong); }
+    .poll-option.voted { border-color: var(--accent); }
+    .poll-option.locked { cursor: default; }
+    .poll-option.locked:hover { border-color: var(--rule); }
+    .poll-option.voted.locked:hover { border-color: var(--accent); }
+
+    .poll-bar {
+      position: absolute;
+      inset: 0 auto 0 0;
+      background: var(--surface-quiet);
+      z-index: 0;
+    }
+
+    .poll-option.voted .poll-bar { background: var(--accent-soft); }
+    .poll-label, .poll-pct { position: relative; z-index: 1; font-size: 14.5px; }
+    .poll-pct { font-family: var(--font-mono); font-size: 12px; color: var(--ink-2); white-space: nowrap; }
+
+    .vote-lock-pill {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--accent);
+      margin-left: 10px;
+      vertical-align: middle;
+    }
+
+    /* Capsules */
+    .capsule-card {
+      padding: 22px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .capsule-card:first-child { padding-top: 4px; }
+
+    .capsule-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .capsule-badge {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--accent);
+    }
+
+    .capsule-badge.open { color: var(--ink-2); }
+
+    .capsule-sealed-box {
+      background: var(--surface);
+      border: 1px dashed var(--rule-strong);
+      padding: 16px 18px;
+      border-radius: var(--radius-inner);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--ink-2);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(23, 21, 18, 0.56);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      background: var(--surface);
+      border: 1px solid var(--rule-strong);
+      border-radius: var(--radius);
+      width: 100%;
+      max-width: 820px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 26px;
+      box-shadow: 0 32px 70px rgba(0, 0, 0, 0.28);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 18px;
+    }
+
+    .modal-head h2 {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      margin: 0;
+      font-size: 30px;
+      line-height: 1.05;
+    }
+
+    .lightbox-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(240px, 0.85fr);
+      gap: 24px;
+    }
+
+    .lightbox-img {
+      width: 100%;
+      border-radius: var(--radius-inner);
+      display: block;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
+    .comments-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 240px;
+      overflow-y: auto;
+      margin: 12px 0;
+    }
+
+    .comment-item {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--rule);
+      font-size: 14px;
+    }
+
+    .comment-author {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-3);
+      margin-bottom: 3px;
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .auth-tab {
+      background: var(--surface-quiet);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-inner);
+      padding: 9px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-2);
+    }
+
+    .auth-tab.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--bg);
+    }
+
+    .demo-accounts-box {
+      background: var(--surface-quiet);
+      border-radius: var(--radius-inner);
+      padding: 12px 14px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-2);
+      margin-top: 14px;
+    }
+
+    /* Footer Colophon */
+    .archive-footer {
+      margin-top: 64px;
+      padding-top: 22px;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: var(--ink-3);
+    }
+
+    .footer-tools {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: var(--ink);
+      color: var(--bg);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 10px 16px;
+      border-radius: 99px;
+      box-shadow: var(--shadow-ambient);
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 200;
+    }
+
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    .empty-state {
+      text-align: center;
+      padding: 42px 20px;
+      border: 1px dashed var(--rule-strong);
+      border-radius: var(--radius);
+      color: var(--ink-3);
+      font-size: 14px;
+    }
+
+    /* Birthday Banner & Room */
+    .birthday-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+      padding: 16px 20px;
+      margin-bottom: 24px;
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-left: 3px solid var(--accent);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-contact);
+    }
+
+    .birthday-banner.visible { display: flex; }
+
+    .birthday-banner-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 3px;
+    }
+
+    .birthday-banner-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.8vw, 2rem);
+      font-weight: 400;
+      line-height: 1.1;
+      margin: 0;
+    }
+
+    .birthday-banner-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .bday-card {
+      padding: 22px 0;
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .bday-card:first-child { padding-top: 4px; }
+
+    .bday-card.is-today {
+      background: var(--surface);
+      border: 1px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-contact);
+    }
+
+    .bday-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .bday-name {
+      font-family: var(--font-serif);
+      font-size: 26px;
+      font-weight: 400;
+      line-height: 1.12;
+      margin: 0;
+    }
+
+    .bday-handle {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-3);
+      margin-left: 8px;
+    }
+
+    .bday-countdown {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-2);
+      padding: 3px 10px;
+      border: 1px solid var(--rule);
+      border-radius: 99px;
+      white-space: nowrap;
+    }
+
+    .bday-countdown.today {
+      color: #FBF9F4;
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .bday-meta {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-3);
+    }
+
+    .bday-note {
+      font-size: 14.5px;
+      color: var(--ink-2);
+      margin: 0;
+    }
+
+    .bday-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+
+    .bday-wishes {
+      margin-top: 8px;
+      padding-top: 12px;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .bday-wish-item {
+      font-size: 13.5px;
+      color: var(--ink-2);
+      padding: 8px 12px;
+      background: var(--bg);
+      border-radius: var(--radius-inner);
+    }
+
+    .bday-wish-form {
+      display: flex;
+      gap: 8px;
+      margin-top: 4px;
+      flex-wrap: wrap;
+    }
+
+    /* Full-Screen Confetti Canvas & Celebration Modal */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 160;
+    }
+
+    .celebration-card {
+      text-align: center;
+      max-width: 540px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cake-stage {
+      width: 120px;
+      height: 120px;
+      margin: 0 auto 14px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      border: 1px solid var(--rule);
+    }
+
+    .celebration-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .celebration-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.1rem, 5vw, 3.1rem);
+      font-weight: 400;
+      line-height: 1.05;
+      margin: 0 0 10px;
+    }
+
+    .celebration-sub {
+      font-size: 15px;
+      color: var(--ink-2);
+      margin: 0 auto 20px;
+      max-width: 40ch;
+    }
+
+    .song-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 16px;
+      background: var(--surface-quiet);
+      border: 1px solid var(--rule);
+      border-radius: 99px;
+      margin-bottom: 20px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-2);
+    }
+
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 14px;
+    }
+
+    .eq-bar {
+      width: 3px;
+      height: 5px;
+      border-radius: 2px;
+      background: var(--accent);
+      transition: height 0.12s ease;
+    }
+
+    .celebration-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Top-Left Three-Line Option Window (Slide-Out Drawer) */
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .menu-toggle-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-inner);
+      border: 1px solid var(--rule);
+      background: var(--surface);
+      color: var(--ink);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: border-color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .menu-toggle-btn:hover {
+      border-color: var(--rule-strong);
+      background: var(--surface-quiet);
+    }
+
+    .current-room-pill {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-3);
+      padding: 4px 10px;
+      border: 1px solid var(--rule);
+      border-radius: 99px;
+      background: var(--surface);
+      white-space: nowrap;
+    }
+
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(23, 21, 18, 0.44);
+      backdrop-filter: blur(4px);
+      display: none;
+      z-index: 120;
+    }
+
+    .drawer-backdrop.open { display: block; }
+
+    .nav-drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: min(320px, 88vw);
+      background: var(--surface);
+      border-right: 1px solid var(--rule-strong);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22);
+      z-index: 130;
+      display: none;
+      flex-direction: column;
+      padding: 20px;
+      overflow-y: auto;
+    }
+
+    .nav-drawer.open { display: flex; }
+
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 16px;
+    }
+
+    .drawer-brand {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      line-height: 1;
+    }
+
+    .drawer-section-label {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      margin: 6px 0 8px 4px;
+    }
+
+    .drawer-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 18px;
+    }
+
+    .drawer-nav .tab-btn {
+      width: 100%;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-bottom: none;
+      border-radius: var(--radius-inner);
+      border: 1px solid transparent;
+      text-align: left;
+    }
+
+    .drawer-nav .tab-btn:hover {
+      background: var(--surface-quiet);
+    }
+
+    .drawer-nav .tab-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--ink);
+    }
+
+    .drawer-item-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .drawer-key {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--ink-3);
+      width: 16px;
+    }
+
+    .drawer-tools {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-top: 14px;
+      border-top: 1px solid var(--rule);
+      margin-top: auto;
+    }
+
+    .drawer-tool-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-inner);
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-2);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .drawer-tool-btn:hover {
+      border-color: var(--rule-strong);
+      background: var(--surface-quiet);
+      color: var(--ink);
+    }
+
+    /* Must-Watch Content Cards */
+    .content-card {
+      padding: 22px 0;
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .content-card:first-child { padding-top: 4px; }
+
+    .content-card.watched { opacity: 0.72; }
+
+    .content-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-3);
+      flex-wrap: wrap;
+    }
+
+    .content-tag {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .content-title {
+      font-family: var(--font-serif);
+      font-size: 27px;
+      font-weight: 400;
+      line-height: 1.12;
+      margin: 2px 0;
+    }
+
+    .content-reason {
+      font-size: 14.5px;
+      color: var(--ink-2);
+      margin: 0 0 6px;
+    }
+
+    .content-link {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      width: fit-content;
+    }
+
+    .content-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+
+    /* Member Profiles & Badges */
+    .members-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .member-dir-card {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: border-color 0.16s ease, transform 0.16s ease;
+    }
+
+    .member-dir-card:hover {
+      border-color: var(--rule-strong);
+      transform: translateY(-1px);
+    }
+
+    .member-dir-card.is-me {
+      border-color: var(--accent);
+    }
+
+    .member-dir-top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .profile-avatar-lg {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--surface-quiet);
+      border: 1.5px solid var(--rule-strong);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 15px;
+      font-weight: 500;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .member-dir-card.is-me .profile-avatar-lg,
+    .profile-avatar-lg.active-user {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FBF9F4;
+    }
+
+    .member-dir-name {
+      font-family: var(--font-serif);
+      font-size: 25px;
+      font-weight: 400;
+      line-height: 1.08;
+      margin: 0;
+    }
+
+    .member-dir-sub {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-3);
+      margin-top: 2px;
+    }
+
+    .member-dir-bio {
+      font-size: 14px;
+      color: var(--ink-2);
+      margin: 0;
+      flex: 1;
+    }
+
+    .member-stat-row {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-3);
+      padding-top: 10px;
+      border-top: 1px solid var(--rule);
+    }
+
+    .badge-strip {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 99px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      border: 1px solid var(--rule);
+      background: var(--bg);
+      color: var(--ink-3);
+    }
+
+    .badge-pill.unlocked {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .badge-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin: 12px 0 18px;
+    }
+
+    .badge-tile {
+      padding: 12px;
+      border-radius: var(--radius-inner);
+      border: 1px solid var(--rule);
+      background: var(--bg);
+      opacity: 0.62;
+    }
+
+    .badge-tile.unlocked {
+      opacity: 1;
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .badge-tile-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .badge-tile.unlocked .badge-tile-title { color: var(--accent); }
+
+    .badge-tile-desc {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-3);
+      margin-top: 3px;
+    }
+
+    .profile-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin: 16px 0;
+    }
+
+    .profile-stat-box {
+      background: var(--bg);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-inner);
+      padding: 10px 12px;
+      text-align: center;
+    }
+
+    .profile-stat-num {
+      font-family: var(--font-serif);
+      font-size: 26px;
+      line-height: 1;
+      color: var(--ink);
+    }
+
+    .profile-stat-lbl {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--ink-3);
+      margin-top: 4px;
+    }
+
+    .member-profile-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      border: none;
+      padding: 0;
+      color: inherit;
+    }
+
+    /* Credits & Contact Section */
+    .credit-row {
+      padding: 18px 0;
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .credit-row:first-child { padding-top: 4px; }
+
+    .credit-role {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-3);
+    }
+
+    .credit-value {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      color: var(--ink);
+      text-align: right;
+    }
+
+    .contact-msg-card {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--rule);
+      font-size: 14px;
+    }
+
+    .footer-link-btn {
+      background: transparent;
+      border: none;
+      padding: 0;
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 500;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* Admin Moderation & Q&A Section */
+    .admin-tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 99px;
+      background: var(--accent);
+      color: #FBF9F4;
+      font-weight: 500;
+    }
+
+    .admin-del-btn {
+      background: transparent;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      border-radius: 99px;
+      padding: 3px 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .admin-del-btn:hover {
+      background: var(--accent);
+      color: #FBF9F4;
+    }
+
+    .lockdown-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 18px;
+      margin-bottom: 20px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      border-radius: var(--radius);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent);
+    }
+
+    .lockdown-banner.visible { display: flex; }
+
+    .qna-card {
+      padding: 22px 0;
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .qna-card:first-child { padding-top: 4px; }
+
+    .qna-question {
+      font-family: var(--font-serif);
+      font-size: 26px;
+      font-weight: 400;
+      line-height: 1.15;
+      margin: 0;
+    }
+
+    .qna-answers {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-left: 14px;
+      border-left: 2px solid var(--rule);
+      margin-top: 4px;
+    }
+
+    .qna-answer-item {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-inner);
+      padding: 10px 14px;
+      font-size: 14px;
+      color: var(--ink-2);
+    }
+
+    .qna-answer-item.by-admin {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .qna-reply-form {
+      display: flex;
+      gap: 8px;
+      margin-top: 4px;
+      flex-wrap: wrap;
+    }
+
+    .admin-member-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--rule);
+      font-size: 13.5px;
+    }
+
+    @media (max-width: 900px) {
+      .members-grid, .badge-grid { grid-template-columns: 1fr; }
+      .profile-stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .opening-band, .split-layout, .lightbox-grid { grid-template-columns: 1fr; }
+      .memory-card, .memory-grid.scrapbook-mode .memory-card { grid-column: 1 / -1; }
+      .memory-grid:not(.scrapbook-mode) .memory-card:first-child { grid-template-columns: 1fr; }
+      .header-inner { gap: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Clean Minimal Header with Top-Left Three-Line Option Window -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-left">
+        <button type="button" class="menu-toggle-btn" id="menuToggleBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navDrawer">
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+            <line x1="3" y1="5" x2="17" y2="5"></line>
+            <line x1="3" y1="10" x2="17" y2="10"></line>
+            <line x1="3" y1="15" x2="17" y2="15"></line>
+          </svg>
+        </button>
+        <div class="brand-link">The Gangleaders</div>
+        <span class="current-room-pill" id="currentRoomPill">Memory Wall</span>
+      </div>
+
+      <div class="header-right">
+        <div class="member-pill" id="memberCard">
+          <button type="button" class="member-profile-trigger" id="openMyProfileBtn" title="View your member profile">
+            <div class="member-avatar" id="memberAvatar">?</div>
+            <span class="member-name" id="memberName">Guest</span>
+          </button>
+          <span class="member-role" id="memberRole">Sign in to vote</span>
+          <button type="button" class="btn-ghost" id="authActionBtn" style="padding:4px 10px;font-size:12px;">Sign In</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Top-Left Three-Line Option Window (Slide-Out Drawer) -->
+  <div class="drawer-backdrop" id="navDrawerBackdrop"></div>
+  <aside class="nav-drawer" id="navDrawer" aria-label="Archive Menu">
+    <div class="drawer-head">
+      <span class="drawer-brand">The Gangleaders</span>
+      <button type="button" class="btn-ghost" id="closeDrawerBtn" style="padding:4px 10px;font-size:12px;">Close</button>
+    </div>
+
+    <div class="drawer-section-label">Rooms</div>
+    <nav class="drawer-nav" aria-label="Archive Sections">
+      <button type="button" class="tab-btn active" data-tab="memories">
+        <span class="drawer-item-left"><span class="drawer-key">1</span>Memory Wall</span>
+        <span class="tab-count" id="countMemories">0</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="content">
+        <span class="drawer-item-left"><span class="drawer-key">2</span>Must Watch</span>
+        <span class="tab-count" id="countContent">0</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="notes">
+        <span class="drawer-item-left"><span class="drawer-key">3</span>Secret Drop</span>
+        <span class="tab-count" id="countNotes">0</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="quotes">
+        <span class="drawer-item-left"><span class="drawer-key">4</span>Hall of Quotes</span>
+        <span class="tab-count" id="countQuotes">0</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="polls">
+        <span class="drawer-item-left"><span class="drawer-key">5</span>Squad Polls</span>
+        <span class="tab-count" id="countPolls">0</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="capsule">
+        <span class="drawer-item-left"><span class="drawer-key">6</span>Time Capsule</span>
+        <span class="tab-count" id="countCapsules">0</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="birthdays">
+        <span class="drawer-item-left"><span class="drawer-key">7</span>Birthdays</span>
+        <span class="tab-count" id="countBirthdays">0</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="members">
+        <span class="drawer-item-left"><span class="drawer-key">8</span>Members &amp; Badges</span>
+        <span class="tab-count" id="countMembers">0</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="qna">
+        <span class="drawer-item-left"><span class="drawer-key">9</span>Q&amp;A Board</span>
+        <span class="tab-count" id="countQna">0</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="credits">
+        <span class="drawer-item-left"><span class="drawer-key">0</span>Credits &amp; Contact</span>
+        <span class="tab-count" id="countMessages">0</span>
+      </button>
+    </nav>
+
+    <div class="drawer-section-label">Archive Options</div>
+    <div class="drawer-tools">
+      <button type="button" class="drawer-tool-btn" id="openAdminPanelBtn" style="border-color:var(--accent);color:var(--accent);">Admin Console (Bhargab)</button>
+      <button type="button" class="drawer-tool-btn" id="themeToggleBtn">Night Print</button>
+      <button type="button" class="drawer-tool-btn" id="motionToggleBtn">Motion: On</button>
+      <button type="button" class="drawer-tool-btn" id="replayMotionBtn">Replay Intro Animation</button>
+      <button type="button" class="drawer-tool-btn" id="exportJsonBtn">Export Archive JSON</button>
+      <label class="drawer-tool-btn" style="cursor:pointer;">
+        Import Archive JSON
+        <input type="file" id="importJsonInput" accept="application/json" style="display:none;" />
+      </label>
+      <button type="button" class="drawer-tool-btn" id="openResetModalBtn" style="color:var(--accent);">Reset Local Archive</button>
+    </div>
+  </aside>
+
+  <main class="page-main">
+    <!-- Admin Lockdown Notice -->
+    <div class="lockdown-banner" id="lockdownBanner" role="status">
+      <span>Read-Only Mode active — new posts are temporarily paused by Admin Bhargab.</span>
+      <button type="button" class="btn-ghost" id="lockdownAdminBtn" style="padding:3px 10px;font-size:11.5px;display:none;">Manage in Admin</button>
+    </div>
+
+    <!-- Live Today's Birthday Banner -->
+    <section class="birthday-banner" id="birthdayBanner" aria-live="polite">
+      <div>
+        <div class="birthday-banner-kicker">Today's Squad Birthday</div>
+        <h2 class="birthday-banner-title" id="birthdayBannerTitle">Happy Birthday!</h2>
+      </div>
+      <div class="birthday-banner-actions">
+        <button type="button" class="btn-accent" id="bannerCelebrateBtn">Celebrate &amp; Play Song</button>
+        <button type="button" class="btn-ghost" id="bannerViewBirthdaysBtn">Send a Wish</button>
+      </div>
+    </section>
+
+    <!-- Dramatic Type-Led Opening -->
+    <section class="opening-band">
+      <div id="mastheadLeft">
+        <h1 class="opening-title" id="stageTitle">The Gangleaders <em>Archive</em></h1>
+        <p class="opening-lead" id="stageLead">
+          A private print-style archive for squad photographs, anonymous confessions, classroom quotes, locked member polls, and sealed time capsules.
+        </p>
+        <div class="opening-actions">
+          <button type="button" class="btn-accent" id="openAddMemoryBtn">+ Add Memory</button>
+          <button type="button" class="btn-primary" id="jumpSecretBtn">Drop Secret Note</button>
+          <span id="archiveStatsLine" style="font-family:var(--font-mono);font-size:12px;color:var(--ink-3);margin-left:2px;">0 records</span>
+        </div>
+      </div>
+
+      <!-- Principal Sir / Encho-sensei Editorial Stamp -->
+      <aside class="principal-card" aria-label="Principal Sir Archive Stamp">
+        <div class="principal-top">
+          <div class="principal-seal" id="principalSeal" aria-hidden="true">
+            <svg id="principalSvg" width="22" height="22" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle class="seal-stroke" cx="10.5" cy="14" r="4.5"></circle>
+              <circle class="seal-stroke" cx="21.5" cy="14" r="4.5"></circle>
+              <path class="seal-stroke" d="M15 14h2"></path>
+              <path class="seal-stroke" d="M5 12.5L6 13"></path>
+              <path class="seal-stroke" d="M27 12.5L26 13"></path>
+              <path class="seal-stroke" d="M11 23c2.5-1.5 7.5-1.5 10 0"></path>
+            </svg>
+          </div>
+          <div>
+            <p class="principal-title">Principal Sir / Encho-sensei</p>
+            <p class="principal-sub" id="decreeStampNo">Stamp #01</p>
+          </div>
+        </div>
+        <p class="principal-decree" id="decreeText">"Uniform tucked in. Back benchers report to the archive wall immediately."</p>
+        <div class="principal-foot">
+          <span>Archive Inspector</span>
+          <button type="button" class="btn-ghost" id="nextDecreeBtn" style="padding:4px 11px;font-size:12px;">New Decree</button>
+        </div>
+      </aside>
+    </section>
+
+    <!-- VIEW 1: MEMORY WALL -->
+    <section class="view-panel active" id="view-memories">
+      <div class="controls-bar">
+        <div class="filter-group" id="memoryFilters">
+          <button type="button" class="chip active" data-cat="All">All</button>
+          <button type="button" class="chip" data-cat="School Lore">School Lore</button>
+          <button type="button" class="chip" data-cat="Trips">Trips</button>
+          <button type="button" class="chip" data-cat="Chaos">Chaos</button>
+          <button type="button" class="chip" data-cat="Artifacts">Artifacts</button>
+        </div>
+        <div class="search-wrap">
+          <input type="search" id="memorySearch" class="input-field" placeholder="Search memories ( / )" aria-label="Search memories" />
+          <button type="button" class="btn-ghost" id="layoutToggleBtn">Scrapbook Mode: Off</button>
+        </div>
+      </div>
+      <div class="memory-grid" id="memoryGrid"></div>
+    </section>
+
+    <!-- VIEW 2: SECRET DROP -->
+    <section class="view-panel" id="view-notes">
+      <div class="split-layout">
+        <div class="panel-box">
+          <h2>Drop an anonymous note</h2>
+          <p class="panel-desc">No names are stored on notes. Pick a category and optionally hide it behind a click-to-reveal veil.</p>
+          <form class="form-stack" id="noteForm">
+            <label class="field-label">
+              Category
+              <select id="noteStamp">
+                <option value="Confession">Confession</option>
+                <option value="Hot Take">Hot Take</option>
+                <option value="Shoutout">Shoutout</option>
+                <option value="Inside Joke">Inside Joke</option>
+              </select>
+            </label>
+            <label class="field-label">
+              Message
+              <textarea id="noteBody" rows="4" required placeholder="Write something only the squad will understand..."></textarea>
+            </label>
+            <label class="checkbox-row">
+              <input type="checkbox" id="noteVeiled" />
+              Hide behind spoiler veil (click to reveal)
+            </label>
+            <button type="submit" class="btn-accent">Stamp &amp; Drop Note</button>
+          </form>
+        </div>
+
+        <div>
+          <div class="controls-bar" style="margin-bottom:12px;">
+            <div class="filter-group" id="noteFilters">
+              <button type="button" class="chip active" data-stamp="All">All</button>
+              <button type="button" class="chip" data-stamp="Confession">Confession</button>
+              <button type="button" class="chip" data-stamp="Hot Take">Hot Take</button>
+              <button type="button" class="chip" data-stamp="Shoutout">Shoutout</button>
+              <button type="button" class="chip" data-stamp="Inside Joke">Inside Joke</button>
+            </div>
+          </div>
+          <div class="notes-list" id="notesList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: HALL OF QUOTES -->
+    <section class="view-panel" id="view-quotes">
+      <div class="featured-quote">
+        <div>
+          <blockquote id="featuredQuoteText">"Loading quote..."</blockquote>
+          <div class="featured-quote-attr" id="featuredQuoteAttr"></div>
+        </div>
+        <button type="button" class="btn-primary" id="shuffleQuoteBtn">Pull Another Quote</button>
+      </div>
+
+      <div class="split-layout">
+        <div class="panel-box">
+          <h2>Log a quote</h2>
+          <p class="panel-desc">Record out-of-context classroom lines and post-exam wisdom.</p>
+          <form class="form-stack" id="quoteForm">
+            <label class="field-label">
+              Exact Quote
+              <textarea id="quoteText" rows="3" required placeholder="Wait, was there a back side to the question paper?"></textarea>
+            </label>
+            <label class="field-label">
+              Who Said It
+              <input type="text" id="quoteSpeaker" required placeholder="e.g., Back-Bench Captain" />
+            </label>
+            <label class="field-label">
+              Context / Year
+              <input type="text" id="quoteContext" placeholder="e.g., Pre-Board Maths, Dec 2026" />
+            </label>
+            <button type="submit" class="btn-primary">Add to Hall of Fame</button>
+          </form>
+        </div>
+
+        <div class="notes-list" id="quotesList"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: SQUAD POLLS -->
+    <section class="view-panel" id="view-polls">
+      <div class="split-layout">
+        <div class="panel-box">
+          <h2>Start a squad poll</h2>
+          <p class="panel-desc">Each signed-in member gets one locked vote per poll.</p>
+          <form class="form-stack" id="pollForm">
+            <label class="field-label">
+              Poll Question
+              <input type="text" id="pollQuestion" required placeholder="Where are we going right after boards?" />
+            </label>
+            <label class="field-label">
+              Options (one per line, 2 to 5 choices)
+              <textarea id="pollOptions" rows="4" required placeholder="Road trip to Shillong&#10;Kaziranga weekend&#10;All-night gaming cafe&#10;Tea stall marathon"></textarea>
+            </label>
+            <button type="submit" class="btn-accent">Launch Poll</button>
+          </form>
+        </div>
+
+        <div id="pollsList"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 5: TIME CAPSULE -->
+    <section class="view-panel" id="view-capsule">
+      <div class="split-layout">
+        <div class="panel-box">
+          <h2>Seal a time capsule</h2>
+          <p class="panel-desc">Lock a letter or prediction until a chosen future date.</p>
+          <form class="form-stack" id="capsuleForm">
+            <label class="field-label">
+              Capsule Title
+              <input type="text" id="capsuleTitle" required placeholder="Open After Board Results" />
+            </label>
+            <label class="field-label">
+              Unlock Date
+              <input type="date" id="capsuleDate" required />
+            </label>
+            <label class="field-label">
+              Signed By (Optional)
+              <input type="text" id="capsuleAuthor" placeholder="e.g., The Last Bench Crew" />
+            </label>
+            <label class="field-label">
+              Sealed Message
+              <textarea id="capsuleMessage" rows="4" required placeholder="Write what you hope we are doing when this opens..."></textarea>
+            </label>
+            <button type="submit" class="btn-primary">Seal Capsule</button>
+          </form>
+        </div>
+
+        <div id="capsulesList"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 6: SQUAD BIRTHDAYS -->
+    <section class="view-panel" id="view-birthdays">
+      <div class="split-layout">
+        <div class="panel-box">
+          <h2>Add a squad birthday</h2>
+          <p class="panel-desc">Track every member's date. When today matches a birthday, the archive launches a celebration animation and birthday song.</p>
+          <form class="form-stack" id="birthdayForm">
+            <label class="field-label">
+              Member Name
+              <input type="text" id="bdayName" required placeholder="e.g., Back-Bench Captain" />
+            </label>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+              <label class="field-label">
+                Squad Handle (Optional)
+                <input type="text" id="bdayHandle" placeholder="e.g., captain" />
+              </label>
+              <label class="field-label">
+                Birth Date
+                <input type="date" id="bdayDate" required />
+              </label>
+            </div>
+            <label class="field-label">
+              Squad Note (Optional)
+              <input type="text" id="bdayNote" placeholder="e.g., Official chai treasurer" />
+            </label>
+            <button type="submit" class="btn-accent">Add to Birthday List</button>
+          </form>
+        </div>
+
+        <div id="birthdaysList"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 7: MUST WATCH CONTENT -->
+    <section class="view-panel" id="view-content">
+      <div class="split-layout">
+        <div class="panel-box">
+          <h2>Add must-watch content</h2>
+          <p class="panel-desc">Share the latest anime, movies, series, or YouTube videos the squad needs to watch next.</p>
+          <form class="form-stack" id="contentForm">
+            <label class="field-label">
+              Title
+              <input type="text" id="contentTitle" required placeholder="e.g., Solo Leveling Season 2" />
+            </label>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+              <label class="field-label">
+                Format
+                <select id="contentType">
+                  <option value="Anime">Anime</option>
+                  <option value="Movie">Movie</option>
+                  <option value="Series">Series</option>
+                  <option value="YouTube">YouTube</option>
+                  <option value="Game / Clip">Game / Clip</option>
+                </select>
+              </label>
+              <label class="field-label">
+                Priority Tag
+                <select id="contentTag">
+                  <option value="Must Watch">Must Watch</option>
+                  <option value="Weekend Binge">Weekend Binge</option>
+                  <option value="Underrated Gem">Underrated Gem</option>
+                  <option value="Rewatch Classic">Rewatch Classic</option>
+                </select>
+              </label>
+            </div>
+            <label class="field-label">
+              Where to Watch / Link (Optional)
+              <input type="text" id="contentLink" placeholder="e.g., Crunchyroll, YouTube, or https://..." />
+            </label>
+            <label class="field-label">
+              Why It's a Must-Watch
+              <textarea id="contentReason" rows="3" required placeholder="No spoilers — tell the squad why this is worth watching right now..."></textarea>
+            </label>
+            <button type="submit" class="btn-accent">Add to Must Watch</button>
+          </form>
+        </div>
+
+        <div>
+          <div class="controls-bar" style="margin-bottom:12px;">
+            <div class="filter-group" id="contentFilters">
+              <button type="button" class="chip active" data-ctype="All">All</button>
+              <button type="button" class="chip" data-ctype="Anime">Anime</button>
+              <button type="button" class="chip" data-ctype="Movie">Movie</button>
+              <button type="button" class="chip" data-ctype="Series">Series</button>
+              <button type="button" class="chip" data-ctype="YouTube">YouTube</button>
+              <button type="button" class="chip" data-ctype="Game / Clip">Game / Clip</button>
+            </div>
+          </div>
+          <div id="contentList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 8: MEMBERS & BADGES -->
+    <section class="view-panel" id="view-members">
+      <div class="controls-bar">
+        <div style="font-family:var(--font-mono);font-size:12px;color:var(--ink-3);" id="membersSummaryLine">
+          Click any member card to inspect their live stats and unlocked badges.
+        </div>
+        <button type="button" class="btn-accent" id="membersCtaBtn">Sign In / Edit My Profile</button>
+      </div>
+      <div class="members-grid" id="membersGrid"></div>
+    </section>
+
+    <!-- VIEW 10: Q&A BOARD -->
+    <section class="view-panel" id="view-qna">
+      <div class="split-layout">
+        <div class="panel-box">
+          <h2>Ask a question</h2>
+          <p class="panel-desc">Anyone can ask about the squad, school, upcoming plans, or the archive — openly or anonymously.</p>
+          <form class="form-stack" id="qnaForm">
+            <label class="field-label">
+              Category
+              <select id="qnaCategory">
+                <option value="General">General</option>
+                <option value="School & Exams">School &amp; Exams</option>
+                <option value="Trips & Plans">Trips &amp; Plans</option>
+                <option value="Archive Help">Archive Help</option>
+              </select>
+            </label>
+            <label class="field-label">
+              Asked By (Optional — leave blank for Anonymous)
+              <input type="text" id="qnaAsker" placeholder="e.g., Anonymous or @handle" />
+            </label>
+            <label class="field-label">
+              Your Question
+              <textarea id="qnaQuestion" rows="4" required placeholder="Ask anything you want the squad or Bhargab to answer..."></textarea>
+            </label>
+            <button type="submit" class="btn-accent">Post Question</button>
+          </form>
+        </div>
+
+        <div>
+          <div class="controls-bar" style="margin-bottom:12px;">
+            <div class="filter-group" id="qnaFilters">
+              <button type="button" class="chip active" data-qfilter="All">All</button>
+              <button type="button" class="chip" data-qfilter="Unanswered">Unanswered</button>
+              <button type="button" class="chip" data-qfilter="Answered">Answered</button>
+            </div>
+          </div>
+          <div id="qnaList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 9: CREDITS & CONTACT US -->
+    <section class="view-panel" id="view-credits">
+      <div class="split-layout">
+        <div class="panel-box">
+          <h2>Contact us</h2>
+          <p class="panel-desc">Have a photo request, bug report, birthday addition, or squad idea? Drop a message directly for Bhargab.</p>
+          <form class="form-stack" id="contactForm">
+            <label class="field-label">
+              Your Name / Handle
+              <input type="text" id="contactName" required placeholder="e.g., @captain or your name" />
+            </label>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+              <label class="field-label">
+                Topic
+                <select id="contactTopic">
+                  <option value="Archive Suggestion">Archive Suggestion</option>
+                  <option value="Add Member / Birthday">Add Member / Birthday</option>
+                  <option value="Photo / Content Request">Photo / Content Request</option>
+                  <option value="Report an Issue">Report an Issue</option>
+                  <option value="General Hello">General Hello</option>
+                </select>
+              </label>
+              <label class="field-label">
+                Reply Handle / Email (Optional)
+                <input type="text" id="contactReply" placeholder="e.g., @scout or email" />
+              </label>
+            </div>
+            <label class="field-label">
+              Message
+              <textarea id="contactMessage" rows="4" required placeholder="Write your message to Bhargab..."></textarea>
+            </label>
+            <button type="submit" class="btn-accent">Send Message</button>
+          </form>
+        </div>
+
+        <div>
+          <div style="margin-bottom:28px;">
+            <div style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--accent);margin-bottom:10px;">
+              Archive Credits &amp; Colophon
+            </div>
+            <div class="credit-row">
+              <span class="credit-role">Concept &amp; Curation</span>
+              <span class="credit-value">The Gangleaders Squad</span>
+            </div>
+            <div class="credit-row">
+              <span class="credit-role">Archive Keeper &amp; Admin</span>
+              <span class="credit-value">Bhargab</span>
+            </div>
+            <div class="credit-row">
+              <span class="credit-role">Motion &amp; Craft</span>
+              <span class="credit-value">Anime.js v5.1.0 · Editorial Monograph</span>
+            </div>
+            <div class="credit-row">
+              <span class="credit-role">Typography</span>
+              <span class="credit-value">Instrument Serif · Plus Jakarta Sans · IBM Plex Mono</span>
+            </div>
+            <div class="credit-row">
+              <span class="credit-role">Celebrations &amp; Audio</span>
+              <span class="credit-value">Web Audio Chime · Canvas Confetti</span>
+            </div>
+            <div class="credit-row">
+              <span class="credit-role">Privacy &amp; Data</span>
+              <span class="credit-value">Supabase Cloud Sync · Portable JSON Backup</span>
+            </div>
+          </div>
+
+          <div>
+            <div style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-3);margin-bottom:8px;">
+              Sent Messages (<span id="contactInboxCount">0</span>)
+            </div>
+            <div id="contactInboxList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quiet Colophon Footer -->
+    <footer class="archive-footer">
+      <span>The Gangleaders · Private Archive · <button type="button" class="footer-link-btn" id="footerCreditsBtn">Credits &amp; Contact</button></span>
+      <span>Keys: 1–9, 0 switch rooms · / search · N add memory · Menu in top-left</span>
+    </footer>
+  </main>
+
+  <!-- ADD MEMORY MODAL -->
+  <div class="modal-backdrop" id="addMemoryModal" role="dialog" aria-modal="true" aria-labelledby="addMemoryTitle">
+    <div class="modal-card" style="max-width:520px;">
+      <div class="modal-head">
+        <h2 id="addMemoryTitle">Add a memory</h2>
+        <button type="button" class="btn-ghost" id="closeAddMemoryBtn">Close</button>
+      </div>
+      <form class="form-stack" id="memoryForm">
+        <label class="field-label">
+          Memory Title
+          <input type="text" id="memTitle" required placeholder="e.g., Last Bell Before Winter Break" />
+        </label>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <label class="field-label">
+            Category
+            <select id="memCategory">
+              <option value="School Lore">School Lore</option>
+              <option value="Trips">Trips</option>
+              <option value="Chaos">Chaos</option>
+              <option value="Artifacts">Artifacts</option>
+            </select>
+          </label>
+          <label class="field-label">
+            Posted By (Alias)
+            <input type="text" id="memAuthor" placeholder="e.g., Squad Archivist" />
+          </label>
+        </div>
+        <label class="field-label">
+          Upload Photo (Optional)
+          <input type="file" id="memPhotoFile" accept="image/*" />
+        </label>
+        <label class="field-label">
+          Caption / Story
+          <textarea id="memCaption" rows="3" required placeholder="What happened here?"></textarea>
+        </label>
+        <button type="submit" class="btn-accent">Pin to Memory Wall</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MEMORY LIGHTBOX MODAL -->
+  <div class="modal-backdrop" id="lightboxModal" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h2 id="lbTitle">Memory Title</h2>
+          <div style="font-family:var(--font-mono);font-size:12px;color:var(--ink-3);margin-top:4px;" id="lbMeta"></div>
+        </div>
+        <button type="button" class="btn-ghost" id="closeLightboxBtn">Close</button>
+      </div>
+      <div class="lightbox-grid">
+        <div>
+          <img id="lbImage" class="lightbox-img" src="" alt="Memory photograph" />
+          <p id="lbCaption" style="margin:14px 0 12px;font-size:15px;color:var(--ink-2);"></p>
+          <div class="reaction-strip" id="lbReactions"></div>
+        </div>
+        <div style="display:flex;flex-direction:column;">
+          <div style="font-size:13px;font-weight:600;color:var(--ink-2);">Squad Comments (<span id="lbCommentCount">0</span>)</div>
+          <div class="comments-list" id="lbComments"></div>
+          <form class="form-stack" id="commentForm" style="margin-top:auto;">
+            <input type="text" id="commentAuthor" class="input-field" style="border-radius:var(--radius-inner);" placeholder="Your alias (optional)" />
+            <div style="display:flex;gap:8px;">
+              <input type="text" id="commentBody" class="input-field" style="flex:1;border-radius:var(--radius-inner);" required placeholder="Add a comment..." />
+              <button type="submit" class="btn-primary" style="padding:8px 16px;">Post</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESET CONFIRM MODAL -->
+  <div class="modal-backdrop" id="resetModal" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
+    <div class="modal-card" style="max-width:420px;">
+      <div class="modal-head">
+        <h2 id="resetModalTitle">Reset archive?</h2>
+        <button type="button" class="btn-ghost" id="closeResetModalBtn">Cancel</button>
+      </div>
+      <p style="margin:0 0 18px;font-size:14px;color:var(--ink-2);">
+        This clears locally cached data in this browser and reloads a clean archive state. Export JSON first if you want a backup.
+      </p>
+      <div style="display:flex;justify-content:flex-end;gap:10px;">
+        <button type="button" class="btn-ghost" id="cancelResetBtn">Keep Current</button>
+        <button type="button" class="btn-accent" id="confirmResetBtn">Reset Now</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MEMBER PROFILE & BADGES MODAL -->
+  <div class="modal-backdrop" id="profileModal" role="dialog" aria-modal="true" aria-labelledby="profileModalName">
+    <div class="modal-card" style="max-width:600px;">
+      <div class="modal-head">
+        <div style="display:flex;align-items:center;gap:14px;">
+          <div class="profile-avatar-lg" id="profileModalAvatar">CA</div>
+          <div>
+            <h2 id="profileModalName">Member Name</h2>
+            <div style="font-family:var(--font-mono);font-size:12px;color:var(--ink-3);margin-top:3px;" id="profileModalHandle">@handle</div>
+          </div>
+        </div>
+        <button type="button" class="btn-ghost" id="closeProfileModalBtn">Close</button>
+      </div>
+
+      <p id="profileModalBio" style="margin:0 0 8px;font-size:15px;color:var(--ink-2);"></p>
+      <div id="profileModalQuote" style="font-family:var(--font-serif);font-style:italic;font-size:20px;color:var(--ink);margin-bottom:8px;"></div>
+      <div id="profileModalBirthday" style="font-family:var(--font-mono);font-size:11.5px;color:var(--accent);margin-bottom:6px;"></div>
+
+      <div class="profile-stats-grid" id="profileStatsGrid"></div>
+
+      <div style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-3);margin-top:8px;">
+        Badges (<span id="profileBadgeCount">0/8</span> Unlocked)
+      </div>
+      <div class="badge-grid" id="profileBadgeGrid"></div>
+
+      <div id="profileEditWrap" style="display:none;padding-top:16px;border-top:1px solid var(--rule);margin-top:8px;">
+        <div style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-3);margin-bottom:10px;">
+          Edit Your Profile
+        </div>
+        <form class="form-stack" id="profileEditForm">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <label class="field-label">
+              Display Name
+              <input type="text" id="editDisplayName" required placeholder="Your squad name" />
+            </label>
+            <label class="field-label">
+              Squad Title / Role
+              <input type="text" id="editRoleTitle" placeholder="e.g., Back-Bench Captain" />
+            </label>
+          </div>
+          <label class="field-label">
+            Short Bio
+            <input type="text" id="editBio" placeholder="What are you known for in the squad?" />
+          </label>
+          <label class="field-label">
+            Signature Quote (Optional)
+            <input type="text" id="editQuote" placeholder="Your iconic one-liner" />
+          </label>
+          <button type="submit" class="btn-accent" style="width:fit-content;">Save Profile</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN CONSOLE MODAL (BHARGAB) -->
+  <div class="modal-backdrop" id="adminModal" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
+    <div class="modal-card" style="max-width:600px;">
+      <div class="modal-head">
+        <div>
+          <h2 id="adminModalTitle">Admin console</h2>
+          <div style="font-family:var(--font-mono);font-size:11.5px;color:var(--accent);margin-top:3px;">Signed in as Bhargab · Archive Keeper</div>
+        </div>
+        <button type="button" class="btn-ghost" id="closeAdminModalBtn">Close</button>
+      </div>
+
+      <div class="profile-stats-grid" id="adminStatsGrid"></div>
+
+      <div style="padding:14px 16px;background:var(--bg);border:1px solid var(--rule);border-radius:var(--radius-inner);margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+        <div>
+          <div style="font-weight:600;font-size:14px;">Emergency Read-Only Lockdown</div>
+          <div style="font-family:var(--font-mono);font-size:11px;color:var(--ink-3);">Pause new posts, notes, polls, and Q&amp;A from non-admins if spam happens.</div>
+        </div>
+        <button type="button" class="btn-accent" id="toggleLockdownBtn" style="padding:7px 14px;font-size:12.5px;">Enable Lockdown</button>
+      </div>
+
+      <div style="margin-bottom:18px;">
+        <div style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-3);margin-bottom:8px;">
+          Registered Members
+        </div>
+        <div id="adminMembersList"></div>
+      </div>
+
+      <form class="form-stack" id="adminPinForm" style="padding-top:14px;border-top:1px solid var(--rule);">
+        <div style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-3);">
+          Change Admin PIN
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <input type="password" id="newAdminPin" class="input-field" style="flex:1;min-width:160px;border-radius:var(--radius-inner);" minlength="4" maxlength="12" required placeholder="New Admin PIN (4–12 chars)" />
+          <button type="submit" class="btn-primary" style="padding:8px 16px;">Update PIN</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- FIRST-RUN ADMIN PIN SETUP MODAL -->
+  <div class="modal-backdrop" id="adminPinSetupModal" role="dialog" aria-modal="true" aria-labelledby="adminPinSetupTitle">
+    <div class="modal-card" style="max-width:430px;">
+      <div class="modal-head">
+        <h2 id="adminPinSetupTitle">Set Admin PIN</h2>
+        <button type="button" class="btn-ghost" id="closeAdminPinSetupBtn">Cancel</button>
+      </div>
+      <p style="margin:0 0 14px;font-size:14px;color:var(--ink-2);">
+        No default Admin PIN is baked into this archive. Set your private 4–12 character PIN for <strong>@bhargab</strong> to unlock the Admin Console.
+      </p>
+      <form class="form-stack" id="adminPinSetupForm">
+        <label class="field-label">
+          New Admin PIN (4–12 characters)
+          <input type="password" id="setupAdminPin" required minlength="4" maxlength="12" placeholder="Choose a private PIN" autocomplete="new-password" />
+        </label>
+        <label class="field-label">
+          Confirm Admin PIN
+          <input type="password" id="setupAdminPinConfirm" required minlength="4" maxlength="12" placeholder="Re-enter your PIN" autocomplete="new-password" />
+        </label>
+        <div id="adminPinSetupError" style="display:none;color:var(--accent);font-family:var(--font-mono);font-size:12px;"></div>
+        <button type="submit" class="btn-accent">Save PIN &amp; Unlock Admin</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MEMBER LOGIN / SIGNUP MODAL -->
+  <div class="modal-backdrop" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="modal-card" style="max-width:430px;">
+      <div class="modal-head">
+        <h2 id="authModalTitle">Member access</h2>
+        <button type="button" class="btn-ghost" id="closeAuthModalBtn">Close</button>
+      </div>
+      <p id="authPromptNote" style="margin:0 0 14px;font-size:14px;color:var(--ink-2);">
+        Sign in with your squad handle so every member gets exactly one locked vote per poll and quote.
+      </p>
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" id="authTabLogin" data-auth-mode="login">Sign In</button>
+        <button type="button" class="auth-tab" id="authTabSignup" data-auth-mode="signup">Create Member</button>
+      </div>
+      <form class="form-stack" id="authForm">
+        <label class="field-label">
+          Squad Handle
+          <input type="text" id="authUsername" required placeholder="e.g., captain" autocomplete="username" />
+        </label>
+        <label class="field-label">
+          4-Digit PIN
+          <input type="password" id="authPin" required minlength="4" maxlength="12" placeholder="e.g., 1234" autocomplete="current-password" />
+        </label>
+        <div id="authError" style="display:none;color:var(--accent);font-family:var(--font-mono);font-size:12px;"></div>
+        <button type="submit" class="btn-accent" id="authSubmitBtn">Sign In</button>
+      </form>
+
+    </div>
+  </div>
+
+  <!-- CONFETTI LAYER & BIRTHDAY CELEBRATION MODAL -->
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <div class="modal-backdrop" id="celebrationModal" role="dialog" aria-modal="true" aria-labelledby="celebrationTitle">
+    <div class="modal-card celebration-card">
+      <div class="cake-stage" id="cakeStage">
+        <svg id="cakeSvg" width="76" height="76" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--accent);">
+          <path class="cake-flame" d="M30 22c0-4 3-7 3-7s3 3 3 7a3 3 0 0 1-6 0z" fill="currentColor" stroke="none"></path>
+          <path class="cake-flame" d="M37 19c0-4 3-7 3-7s3 3 3 7a3 3 0 0 1-6 0z" fill="currentColor" stroke="none"></path>
+          <path class="cake-flame" d="M44 22c0-4 3-7 3-7s3 3 3 7a3 3 0 0 1-6 0z" fill="currentColor" stroke="none"></path>
+          <line class="cake-stroke" x1="33" y1="26" x2="33" y2="36"></line>
+          <line class="cake-stroke" x1="40" y1="23" x2="40" y2="36"></line>
+          <line class="cake-stroke" x1="47" y1="26" x2="47" y2="36"></line>
+          <rect class="cake-stroke" x="18" y="36" width="44" height="14" rx="4"></rect>
+          <path class="cake-stroke" d="M18 44c4 3 8 3 11 0s7-3 11 0 7 3 11 0 7-3 11 0"></path>
+          <rect class="cake-stroke" x="14" y="50" width="52" height="16" rx="4"></rect>
+          <line class="cake-stroke" x1="10" y1="66" x2="70" y2="66"></line>
+        </svg>
+      </div>
+      <div class="celebration-kicker" id="celebrationKicker">Today's Squad Birthday</div>
+      <h2 class="celebration-title" id="celebrationTitle">Happy Birthday!</h2>
+      <p class="celebration-sub" id="celebrationSub">Wishing you an unforgettable year ahead from everyone in The Gangleaders.</p>
+      <div class="song-bar">
+        <span class="eq-bars" id="songEqBars">
+          <span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span>
+        </span>
+        <span id="songStatusText">Happy Birthday Chime · Ready</span>
+      </div>
+      <div class="celebration-controls">
+        <button type="button" class="btn-accent" id="toggleSongBtn">Play Birthday Song</button>
+        <button type="button" class="btn-primary" id="replayConfettiBtn">Burst Confetti</button>
+        <button type="button" class="btn-ghost" id="closeCelebrationBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://unpkg.com/animejs@4.0.0/lib/anime.umd.min.js" onerror="var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/animejs@4.0.0/lib/anime.umd.min.js';document.head.appendChild(s);"></script>
+  <script>
+    // ============================================================
+    // SUPABASE CONFIGURATION — PASTE YOUR TWO KEYS RIGHT HERE
+    // (Use your Project URL and Publishable / Anon key ONLY.
+    //  Never paste your secret service_role key into index.html.)
+    // ============================================================
+    const SUPABASE_CONFIG = {
+      url: 'https://ppvnxxibggjovqmykmmb.supabase.co',
+      anonKey: 'sb_publishable_njGeO1PdfHeUX3AAUFFiCw_lCMhOqEH'
+    };
+
+    const STORAGE_KEY = 'gangleaders_archive_v5';
+
+    const DEFAULT_MEMORY_IMAGE = "data:image/svg+xml;utf8,<svg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20720%20540'><rect%20width='720'%20height='540'%20fill='%23EFEAE0'/><rect%20x='24'%20y='24'%20width='672'%20height='492'%20fill='none'%20stroke='%23171512'%20stroke-opacity='0.18'%20stroke-width='2'%20rx='8'/><text%20x='360'%20y='278'%20text-anchor='middle'%20fill='%238A8377'%20font-family='Georgia,serif'%20font-size='28'>The%20Gangleaders%20Archive</text></svg>";
+
+    const ROOM_HEADERS = {
+      memories: {
+        html: 'The Gangleaders <em>Archive</em>',
+        lead: 'A private print-style archive for squad photographs, anonymous confessions, classroom quotes, locked member polls, and sealed time capsules.'
+      },
+      notes: {
+        html: 'Secret <em>Drop</em>',
+        lead: 'Anonymous confessions, hot takes, and inside jokes — optionally blurred behind a click-to-reveal veil.'
+      },
+      quotes: {
+        html: 'Hall of <em>Quotes</em>',
+        lead: 'Out-of-context classroom lines and post-exam wisdom ranked by single-member upvotes.'
+      },
+      polls: {
+        html: 'Squad <em>Polls</em>',
+        lead: 'Settle trip plans and "Who is Most Likely To..." votes with one locked ballot per member.'
+      },
+      capsule: {
+        html: 'Time <em>Capsule</em>',
+        lead: 'Letters and predictions sealed until a chosen future date, with live day countdowns.'
+      },
+      birthdays: {
+        html: 'Squad <em>Birthdays</em>',
+        lead: 'Every member\'s birthday on one calendar — with automatic same-day celebration animation and a synthesized birthday song.'
+      },
+      content: {
+        html: 'Must <em>Watch</em>',
+        lead: 'The squad\'s latest anime, movie, series, and YouTube recommendations — ranked by member hype.'
+      },
+      members: {
+        html: 'Squad <em>Members</em>',
+        lead: 'Member profiles, live archive stats, and earned badges unlocked by posting, voting, and contributing.'
+      },
+      qna: {
+        html: 'Squad <em>Q&amp;A</em>',
+        lead: 'Anyone can ask a question openly or anonymously — answered by the squad and Admin Bhargab.'
+      },
+      credits: {
+        html: 'Credits &amp; <em>Contact</em>',
+        lead: 'Built for the squad — archive credits, colophon notes, and a direct message box for Bhargab.'
+      }
+    };
+
+    const ROOM_NAMES = {
+      memories: 'Memory Wall',
+      content: 'Must Watch',
+      notes: 'Secret Drop',
+      quotes: 'Hall of Quotes',
+      polls: 'Squad Polls',
+      capsule: 'Time Capsule',
+      birthdays: 'Birthdays',
+      members: 'Members & Badges',
+      qna: 'Q&A Board',
+      credits: 'Credits & Contact'
+    };
+
+    const DECREES = [
+      '"Uniform tucked in. Back benchers report to the archive wall immediately."',
+      '"No phones in the corridor — unless it is for documenting historic squad chaos."',
+      '"Extra marks will NOT be awarded for finishing samosas before the bell."',
+      '"Archive inspection passed. Carry on, Class X legends."',
+      '"Who erased the timetable off the chalkboard again? Confess in Secret Drop."'
+    ];
+
+    const REACTION_LABELS = [
+      { key: 'legend', label: 'Legend' },
+      { key: 'core', label: 'Core Memory' },
+      { key: 'cursed', label: 'Cursed' },
+      { key: 'laugh', label: 'Cry-Laugh' }
+    ];
+
+    function hashPin(username, pin) {
+      const str = String(username).toLowerCase() + ':' + String(pin);
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return 'h_' + (h >>> 0).toString(16);
+    }
+
+    function getDefaultState() {
+      return {
+        theme: 'daylight',
+        motionEnabled: true,
+        scrapbook: false,
+        currentUser: null,
+        siteLocked: false,
+        adminPinSet: false,
+        qnaFilter: 'All',
+        users: [
+          {
+            username: 'bhargab',
+            pinHash: '',
+            isAdmin: true,
+            displayName: 'Bhargab',
+            roleTitle: 'Admin · Archive Keeper',
+            bio: 'Creator and keeper of The Gangleaders Private Archive.',
+            favoriteQuote: '',
+            joined: 'Dec 2026'
+          }
+        ],
+        decreeIndex: 0,
+        activeTab: 'memories',
+        memoryCategory: 'All',
+        noteFilter: 'All',
+        contentFilter: 'All',
+        featuredQuoteIndex: 0,
+        memories: [],
+        notes: [],
+        quotes: [],
+        polls: [],
+        capsules: [],
+        birthdays: [],
+        mustWatch: [],
+        contactMessages: [],
+        qna: []
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return getDefaultState();
+        const parsed = JSON.parse(raw);
+        if (!parsed || !Array.isArray(parsed.memories)) return getDefaultState();
+        const merged = Object.assign(getDefaultState(), parsed);
+        if (!Array.isArray(merged.birthdays)) merged.birthdays = [];
+        if (!Array.isArray(merged.mustWatch)) merged.mustWatch = [];
+        if (!Array.isArray(merged.contactMessages)) merged.contactMessages = [];
+        if (!Array.isArray(merged.qna)) merged.qna = [];
+        if (Array.isArray(merged.users) && !merged.users.some(u => u.username === 'bhargab')) {
+          merged.users.unshift(getDefaultState().users[0]);
+        }
+        const adminRec = Array.isArray(merged.users) ? merged.users.find(u => u.username === 'bhargab') : null;
+        if (typeof parsed.adminPinSet !== 'boolean') {
+          merged.adminPinSet = Boolean(adminRec && adminRec.pinHash);
+        }
+        if (Array.isArray(merged.users)) {
+          merged.users = merged.users.map(u => Object.assign({
+            displayName: u.username,
+            roleTitle: 'Squad Member',
+            bio: 'Member of The Gangleaders Private Archive.',
+            favoriteQuote: '',
+            joined: 'Dec 2026'
+          }, u));
+        }
+        return merged;
+      } catch (e) {
+        return getDefaultState();
+      }
+    }
+
+    let state = loadState();
+    let activeLightboxId = null;
+    let activeProfileUser = null;
+    let toastTimer = null;
+    let authMode = 'login';
+
+    let sbClient = null;
+    let sbSyncTimer = null;
+    let sbReady = false;
+
+    function validateSupabaseConfig() {
+      const rawUrl = (SUPABASE_CONFIG.url || '').trim();
+      const rawKey = (SUPABASE_CONFIG.anonKey || '').trim();
+      if (!rawUrl || !rawKey || rawUrl.includes('PASTE_YOUR_') || rawKey.includes('PASTE_YOUR_')) {
+        return { ok: false, silent: true, reason: 'Supabase keys are not configured.' };
+      }
+      let parsedUrl;
+      try {
+        parsedUrl = new URL(rawUrl);
+      } catch (e) {
+        return { ok: false, silent: false, reason: 'Invalid Supabase URL format.' };
+      }
+      if (parsedUrl.protocol !== 'https:' || !parsedUrl.hostname.endsWith('.supabase.co')) {
+        return { ok: false, silent: false, reason: 'Supabase URL must use https:// and end with .supabase.co.' };
+      }
+      if (rawKey.startsWith('sb_secret_')) {
+        return { ok: false, silent: false, reason: 'Blocked sb_secret_ key in browser. Use your sb_publishable_ key.' };
+      }
+      if (!/^(eyJ|sb_publishable_)/.test(rawKey)) {
+        return { ok: false, silent: false, reason: 'Key must start with sb_publishable_ or eyJ.' };
+      }
+      if (rawKey.startsWith('eyJ')) {
+        try {
+          const parts = rawKey.split('.');
+          if (parts.length < 2) return { ok: false, silent: false, reason: 'Malformed JWT key.' };
+          const b64 = parts[1].replace(/-/g, '+').replace(/_/g, '/');
+          const padded = b64 + '='.repeat((4 - (b64.length % 4)) % 4);
+          const payload = JSON.parse(atob(padded));
+          if (payload && payload.role === 'service_role') {
+            return { ok: false, silent: false, reason: 'Blocked service_role JWT in browser. Use anon/publishable key.' };
+          }
+        } catch (e) {
+          return { ok: false, silent: false, reason: 'Could not verify JWT key payload.' };
+        }
+      }
+      return { ok: true, silent: false, reason: '' };
+    }
+
+    function hasSupabaseKeys() {
+      return validateSupabaseConfig().ok;
+    }
+
+    function getSharedPayload() {
+      return {
+        siteLocked: !!state.siteLocked,
+        adminPinSet: !!state.adminPinSet,
+        decreeIndex: state.decreeIndex || 0,
+        users: state.users || [],
+        memories: state.memories || [],
+        notes: state.notes || [],
+        quotes: state.quotes || [],
+        polls: state.polls || [],
+        capsules: state.capsules || [],
+        birthdays: state.birthdays || [],
+        mustWatch: state.mustWatch || [],
+        qna: state.qna || [],
+        contactMessages: state.contactMessages || []
+      };
+    }
+
+    function applySharedPayload(payload) {
+      if (!payload || typeof payload !== 'object') return;
+      try {
+        if (JSON.stringify(getSharedPayload()) === JSON.stringify(payload)) return;
+      } catch (e) {}
+      ['siteLocked', 'adminPinSet', 'decreeIndex', 'users', 'memories', 'notes', 'quotes', 'polls', 'capsules', 'birthdays', 'mustWatch', 'qna', 'contactMessages'].forEach(k => {
+        if (payload[k] !== undefined) state[k] = payload[k];
+      });
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      renderAll();
+    }
+
+    function sbHeaders(extra) {
+      const key = SUPABASE_CONFIG.anonKey.trim();
+      const h = {
+        'apikey': key,
+        'Content-Type': 'application/json'
+      };
+      if (key.startsWith('eyJ')) {
+        h['Authorization'] = 'Bearer ' + key;
+      }
+      return Object.assign(h, extra || {});
+    }
+
+    function sbEndpoint(query) {
+      const base = SUPABASE_CONFIG.url.trim().replace(/\/+$/, '');
+      return base + '/rest/v1/archive_state' + (query || '');
+    }
+
+    async function pullStateFromSupabase() {
+      const res = await fetch(sbEndpoint('?id=eq.main&select=data'), {
+        method: 'GET',
+        headers: sbHeaders()
+      });
+      if (!res.ok) {
+        const msg = await res.text().catch(() => res.statusText);
+        throw new Error('HTTP ' + res.status + ': ' + msg);
+      }
+      const rows = await res.json();
+      return Array.isArray(rows) && rows.length > 0 ? rows[0].data : null;
+    }
+
+    async function upsertStateToSupabase(payload) {
+      const res = await fetch(sbEndpoint('?on_conflict=id'), {
+        method: 'POST',
+        headers: sbHeaders({ 'Prefer': 'resolution=merge-duplicates,return=minimal' }),
+        body: JSON.stringify({
+          id: 'main',
+          data: payload,
+          updated_at: new Date().toISOString()
+        })
+      });
+      if (!res.ok) {
+        const msg = await res.text().catch(() => res.statusText);
+        throw new Error('HTTP ' + res.status + ': ' + msg);
+      }
+    }
+
+    function pushStateToSupabase() {
+      if (!sbReady) return;
+      if (sbSyncTimer) clearTimeout(sbSyncTimer);
+      sbSyncTimer = setTimeout(async () => {
+        try {
+          await upsertStateToSupabase(getSharedPayload());
+        } catch (err) {
+          console.warn('Supabase sync failed:', err);
+          showToast('Cloud save failed: ' + (err.message || 'network error'));
+        }
+      }, 250);
+    }
+
+    async function initSupabaseSync() {
+      const cfgCheck = validateSupabaseConfig();
+      if (!cfgCheck.ok) {
+        if (!cfgCheck.silent) showToast('Supabase config error: ' + cfgCheck.reason);
+        return;
+      }
+      try {
+        const remoteData = await pullStateFromSupabase();
+        if (remoteData && typeof remoteData === 'object') {
+          applySharedPayload(remoteData);
+        } else {
+          await upsertStateToSupabase(getSharedPayload());
+        }
+        sbReady = true;
+        showToast('Live cloud sync connected (Supabase).');
+
+        setInterval(async () => {
+          if (document.hidden || !sbReady) return;
+          try {
+            const latest = await pullStateFromSupabase();
+            if (latest && typeof latest === 'object') {
+              applySharedPayload(latest);
+            }
+          } catch (e) {}
+        }, 12000);
+      } catch (err) {
+        console.warn('Supabase init fallback to localStorage:', err);
+        showToast('Supabase error: ' + (err.message || 'check keys/SQL'));
+      }
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      pushStateToSupabase();
+    }
+
+    function isAdminUser() {
+      if (!state.currentUser) return false;
+      const u = (state.users || []).find(item => item.username === state.currentUser);
+      return !!(u && u.isAdmin);
+    }
+
+    function checkPostingAllowed() {
+      if (state.siteLocked && !isAdminUser()) {
+        showToast('Archive is in read-only mode by Admin Bhargab.');
+        return false;
+      }
+      return true;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function formatShortDate(iso) {
+      if (!iso) return 'Today';
+      const d = new Date(iso + 'T00:00:00');
+      if (isNaN(d.getTime())) return iso;
+      return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+    }
+
+    function daysUntil(isoDate) {
+      const target = new Date(isoDate + 'T00:00:00');
+      const now = new Date();
+      now.setHours(0, 0, 0, 0);
+      return Math.ceil((target - now) / (1000 * 60 * 60 * 24));
+    }
+
+    function daysUntilBirthday(monthDay) {
+      if (!monthDay || !monthDay.includes('-')) return 365;
+      const parts = monthDay.split('-').map(Number);
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      let next = new Date(now.getFullYear(), parts[0] - 1, parts[1]);
+      if (next < today) next = new Date(now.getFullYear() + 1, parts[0] - 1, parts[1]);
+      return Math.round((next - today) / (1000 * 60 * 60 * 24));
+    }
+
+    function formatMonthDay(monthDay) {
+      if (!monthDay || !monthDay.includes('-')) return monthDay || '';
+      const parts = monthDay.split('-').map(Number);
+      const d = new Date(2026, parts[0] - 1, parts[1]);
+      return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+    }
+
+    function getTodaysBirthdays() {
+      return (state.birthdays || []).filter(b => daysUntilBirthday(b.monthDay) === 0);
+    }
+
+
+    // ---- RENDERING ----
+    function renderMemberCard() {
+      const card = document.getElementById('memberCard');
+      const avatar = document.getElementById('memberAvatar');
+      const nameEl = document.getElementById('memberName');
+      const roleEl = document.getElementById('memberRole');
+      const btn = document.getElementById('authActionBtn');
+      if (state.currentUser) {
+        card.classList.add('signed-in');
+        avatar.textContent = state.currentUser.slice(0, 2).toUpperCase();
+        nameEl.innerHTML = '@' + escapeHtml(state.currentUser) + (isAdminUser() ? ' <span class="admin-tag" style="margin-left:4px;">Admin</span>' : '');
+        const pollVotes = state.polls.filter(p => p.voters && p.voters[state.currentUser]).length;
+        roleEl.textContent = pollVotes + '/' + state.polls.length + ' polls voted';
+        btn.textContent = 'Sign Out';
+      } else {
+        card.classList.remove('signed-in');
+        avatar.textContent = '?';
+        nameEl.textContent = 'Guest';
+        roleEl.textContent = 'Sign in to vote';
+        btn.textContent = 'Sign In';
+      }
+    }
+
+    function renderAll() {
+      document.body.classList.toggle('night-print', state.theme === 'night');
+      document.getElementById('themeToggleBtn').textContent = state.theme === 'night' ? 'Daylight Paper' : 'Night Print';
+
+      const idx = state.decreeIndex % DECREES.length;
+      document.getElementById('decreeText').textContent = DECREES[idx];
+      document.getElementById('decreeStampNo').textContent = 'Stamp #0' + (idx + 1);
+
+      const hdr = ROOM_HEADERS[state.activeTab] || ROOM_HEADERS.memories;
+      document.getElementById('stageTitle').innerHTML = hdr.html;
+      document.getElementById('stageLead').textContent = hdr.lead;
+
+      document.getElementById('countMemories').textContent = state.memories.length;
+      document.getElementById('countNotes').textContent = state.notes.length;
+      document.getElementById('countQuotes').textContent = state.quotes.length;
+      document.getElementById('countPolls').textContent = state.polls.length;
+      document.getElementById('countCapsules').textContent = state.capsules.length;
+      document.getElementById('countBirthdays').textContent = (state.birthdays || []).length;
+      document.getElementById('countContent').textContent = (state.mustWatch || []).length;
+      document.getElementById('countMembers').textContent = (state.users || []).length;
+      document.getElementById('countMessages').textContent = (state.contactMessages || []).length;
+      document.getElementById('countQna').textContent = (state.qna || []).length;
+      const lockBanner = document.getElementById('lockdownBanner');
+      if (lockBanner) lockBanner.classList.toggle('visible', !!state.siteLocked);
+      const lockAdminBtn = document.getElementById('lockdownAdminBtn');
+      if (lockAdminBtn) lockAdminBtn.style.display = isAdminUser() ? 'inline-block' : 'none';
+      const roomPill = document.getElementById('currentRoomPill');
+      if (roomPill) roomPill.textContent = ROOM_NAMES[state.activeTab] || 'Memory Wall';
+
+      renderMemberCard();
+      const total = state.memories.length + state.notes.length + state.quotes.length + state.polls.length + state.capsules.length + (state.birthdays || []).length + (state.mustWatch || []).length;
+      document.getElementById('archiveStatsLine').textContent = total + ' records archived';
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === state.activeTab);
+      });
+      document.querySelectorAll('.view-panel').forEach(panel => {
+        panel.classList.toggle('active', panel.id === 'view-' + state.activeTab);
+      });
+
+      renderBirthdayBanner();
+      renderMemories();
+      renderNotes();
+      renderQuotes();
+      renderPolls();
+      renderCapsules();
+      renderBirthdays();
+      renderContent();
+      renderMembers();
+      renderContactInbox();
+      renderQna();
+      if (activeLightboxId) renderLightbox();
+      if (document.getElementById('adminModal').classList.contains('open')) renderAdminConsole();
+      if (activeProfileUser) renderProfileModal(activeProfileUser);
+    }
+
+    function renderMemories() {
+      const grid = document.getElementById('memoryGrid');
+      const query = (document.getElementById('memorySearch').value || '').trim().toLowerCase();
+      grid.classList.toggle('scrapbook-mode', !!state.scrapbook);
+      document.getElementById('layoutToggleBtn').textContent = 'Scrapbook Mode: ' + (state.scrapbook ? 'On' : 'Off');
+
+      document.querySelectorAll('#memoryFilters .chip').forEach(c => {
+        c.classList.toggle('active', c.dataset.cat === state.memoryCategory);
+      });
+
+      const filtered = state.memories.filter(m => {
+        const matchCat = state.memoryCategory === 'All' || m.category === state.memoryCategory;
+        const matchQ = !query || (m.title + ' ' + m.caption + ' ' + m.author).toLowerCase().includes(query);
+        return matchCat && matchQ;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1;">No memories match this filter yet. Click "+ Add Memory" to pin one.</div>';
+        return;
+      }
+
+      grid.innerHTML = filtered.map(m => {
+        const reactHtml = REACTION_LABELS.slice(0, 3).map(r => {
+          const count = (m.reactions && m.reactions[r.key]) || 0;
+          const active = state.currentUser && m.reactors && Array.isArray(m.reactors[r.key]) && m.reactors[r.key].includes(state.currentUser) ? 'reacted' : '';
+          return `<button type="button" class="react-pill ${active}" data-action="react" data-id="${escapeHtml(m.id)}" data-key="${r.key}">${r.label} ${count}</button>`;
+        }).join('');
+
+        return `
+          <article class="memory-card">
+            <button type="button" class="memory-photo-btn" data-action="open-lightbox" data-id="${escapeHtml(m.id)}" aria-label="Open ${escapeHtml(m.title)}">
+              <img src="${m.image}" alt="${escapeHtml(m.title)}" loading="lazy" />
+            </button>
+            <div class="memory-body">
+              <div class="memory-meta">
+                <span>${escapeHtml(m.category)} · ${escapeHtml(m.author)}</span>
+                <span>${escapeHtml(formatShortDate(m.date))}</span>
+              </div>
+              <h3 class="memory-title">${escapeHtml(m.title)}</h3>
+              <p class="memory-caption">${escapeHtml(m.caption)}</p>
+              <div class="memory-footer">
+                <div class="reaction-strip">${reactHtml}</div>
+                <div style="display:flex;gap:6px;align-items:center;">
+                  <button type="button" class="btn-ghost" data-action="open-lightbox" data-id="${escapeHtml(m.id)}">
+                    Comments (${m.comments.length})
+                  </button>
+                  ${isAdminUser() ? `<button type="button" class="admin-del-btn" data-action="admin-del-memory" data-id="${escapeHtml(m.id)}">Delete</button>` : ''}
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderNotes() {
+      const list = document.getElementById('notesList');
+      document.querySelectorAll('#noteFilters .chip').forEach(c => {
+        c.classList.toggle('active', c.dataset.stamp === state.noteFilter);
+      });
+
+      const filtered = state.notes.filter(n => state.noteFilter === 'All' || n.stamp === state.noteFilter);
+      if (!filtered.length) {
+        list.innerHTML = '<div class="empty-state">No anonymous notes under this category yet.</div>';
+        return;
+      }
+
+      list.innerHTML = filtered.map(n => {
+        const veilClass = n.veiled ? (n.revealed ? 'note-veiled revealed' : 'note-veiled') : '';
+        const veilBtn = n.veiled
+          ? `<button type="button" class="btn-ghost" data-action="toggle-veil" data-id="${escapeHtml(n.id)}">${n.revealed ? 'Re-hide' : 'Reveal Spoiler'}</button>`
+          : '';
+        const cosigned = state.currentUser && Array.isArray(n.cosigners) && n.cosigners.includes(state.currentUser);
+        return `
+          <article class="note-card" data-stamp="${escapeHtml(n.stamp)}">
+            <div class="note-head">
+              <span class="note-stamp">${escapeHtml(n.stamp)}</span>
+              <span>Anonymous · ${escapeHtml(n.date)}</span>
+            </div>
+            <p class="note-text ${veilClass}" data-action="toggle-veil" data-id="${escapeHtml(n.id)}">${escapeHtml(n.body)}</p>
+            <div class="note-foot">
+              <button type="button" class="react-pill ${cosigned ? 'reacted' : ''}" data-action="cosign" data-id="${escapeHtml(n.id)}">
+                +1 Co-sign (${n.cosigns})
+              </button>
+              <div style="display:flex;gap:6px;align-items:center;">
+                ${veilBtn}
+                ${isAdminUser() ? `<button type="button" class="admin-del-btn" data-action="admin-del-note" data-id="${escapeHtml(n.id)}">Delete</button>` : ''}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderQuotes() {
+      const list = document.getElementById('quotesList');
+      if (state.quotes.length) {
+        const fq = state.quotes[state.featuredQuoteIndex % state.quotes.length];
+        document.getElementById('featuredQuoteText').textContent = '"' + fq.text + '"';
+        document.getElementById('featuredQuoteAttr').textContent = '— ' + fq.speaker + (fq.context ? ' · ' + fq.context : '');
+      } else {
+        document.getElementById('featuredQuoteText').textContent = 'No quotes logged yet — add the first classroom classic below.';
+        document.getElementById('featuredQuoteAttr').textContent = '';
+      }
+
+      if (!state.quotes.length) {
+        list.innerHTML = '<div class="empty-state">No quotes in the Hall of Fame yet. Log the first one on the left.</div>';
+        return;
+      }
+
+      const sorted = [...state.quotes].sort((a, b) => b.votes - a.votes);
+      list.innerHTML = sorted.map(q => {
+        const voted = state.currentUser && Array.isArray(q.voters) && q.voters.includes(state.currentUser);
+        return `
+          <article class="quote-card">
+            <div>
+              <p>"${escapeHtml(q.text)}"</p>
+              <div style="font-family:var(--font-mono);font-size:12px;color:var(--ink-3);">
+                — ${escapeHtml(q.speaker)}${q.context ? ' · ' + escapeHtml(q.context) : ''}
+              </div>
+            </div>
+            <div style="display:flex;gap:6px;align-items:center;flex-shrink:0;">
+              <button type="button" class="react-pill ${voted ? 'reacted' : ''}" data-action="vote-quote" data-id="${escapeHtml(q.id)}">
+                ▲ ${q.votes}
+              </button>
+              ${isAdminUser() ? `<button type="button" class="admin-del-btn" data-action="admin-del-quote" data-id="${escapeHtml(q.id)}">Delete</button>` : ''}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderPolls() {
+      const container = document.getElementById('pollsList');
+      if (!state.polls.length) {
+        container.innerHTML = '<div class="empty-state">No squad polls yet. Launch one on the left.</div>';
+        return;
+      }
+
+      container.innerHTML = state.polls.map(p => {
+        const voters = p.voters || {};
+        const myChoice = state.currentUser ? voters[state.currentUser] : null;
+        const totalVotes = p.options.reduce((sum, o) => sum + o.votes, 0);
+        const optionsHtml = p.options.map(o => {
+          const pct = totalVotes > 0 ? Math.round((o.votes / totalVotes) * 100) : 0;
+          const isVoted = myChoice === o.id;
+          const lockedCls = myChoice ? 'locked' : '';
+          return `
+            <button type="button" class="poll-option ${isVoted ? 'voted' : ''} ${lockedCls}" data-action="vote-poll" data-poll="${escapeHtml(p.id)}" data-opt="${escapeHtml(o.id)}">
+              <span class="poll-bar" style="width:${pct}%"></span>
+              <span class="poll-label">${escapeHtml(o.text)}${isVoted ? ' ✓' : ''}</span>
+              <span class="poll-pct">${pct}% (${o.votes})</span>
+            </button>
+          `;
+        }).join('');
+
+        let statusText = 'Sign in to cast your locked vote';
+        if (state.currentUser && myChoice) {
+          statusText = 'Locked as @' + escapeHtml(state.currentUser) + ' (1 vote per member)';
+        } else if (state.currentUser) {
+          statusText = 'Signed in as @' + escapeHtml(state.currentUser) + ' · Click once to lock your vote';
+        }
+
+        return `
+          <article class="poll-card">
+            <h3>${escapeHtml(p.question)}${myChoice ? '<span class="vote-lock-pill">Voted</span>' : ''}</h3>
+            ${optionsHtml}
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-family:var(--font-mono);font-size:11.5px;color:var(--ink-3);margin-top:10px;">
+              <span>${totalVotes} total votes · ${statusText}</span>
+              ${isAdminUser() ? `<button type="button" class="admin-del-btn" data-action="admin-del-poll" data-id="${escapeHtml(p.id)}">Delete Poll</button>` : ''}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderCapsules() {
+      const container = document.getElementById('capsulesList');
+      if (!state.capsules.length) {
+        container.innerHTML = '<div class="empty-state">No time capsules sealed yet.</div>';
+        return;
+      }
+
+      container.innerHTML = state.capsules.map(c => {
+        const diff = daysUntil(c.unlockDate);
+        const isUnlocked = diff <= 0 || c.peeked;
+        const badgeText = diff <= 0 ? 'Unlocked' : (c.peeked ? 'Peeked early' : diff + ' days left');
+        const contentHtml = isUnlocked
+          ? `<p style="margin:0 0 10px;font-size:15.5px;white-space:pre-wrap;">${escapeHtml(c.message)}</p>
+             <div style="display:flex;justify-content:space-between;align-items:center;font-family:var(--font-mono);font-size:11.5px;color:var(--ink-3);">
+               <span>Signed: ${escapeHtml(c.author || 'Anonymous Squad')}</span>
+               ${diff > 0 ? `<button type="button" class="btn-ghost" data-action="toggle-capsule" data-id="${escapeHtml(c.id)}">Re-seal</button>` : ''}
+             </div>`
+          : `<div class="capsule-sealed-box">
+               <span>Sealed until ${escapeHtml(formatShortDate(c.unlockDate))} · ${escapeHtml(c.author || 'Anonymous Squad')}</span>
+               <button type="button" class="btn-ghost" data-action="toggle-capsule" data-id="${escapeHtml(c.id)}">Peek Early (Demo)</button>
+             </div>`;
+
+        return `
+          <article class="capsule-card">
+            <div class="capsule-header">
+              <h3 style="font-family:var(--font-serif);font-size:25px;font-weight:400;margin:0;">${escapeHtml(c.title)}</h3>
+              <div style="display:flex;gap:8px;align-items:center;">
+                <span class="capsule-badge ${isUnlocked ? 'open' : ''}">${badgeText}</span>
+                ${isAdminUser() ? `<button type="button" class="admin-del-btn" data-action="admin-del-capsule" data-id="${escapeHtml(c.id)}">Delete</button>` : ''}
+              </div>
+            </div>
+            ${contentHtml}
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderBirthdayBanner() {
+      const banner = document.getElementById('birthdayBanner');
+      const todays = getTodaysBirthdays();
+      if (!todays.length) {
+        banner.classList.remove('visible');
+        return;
+      }
+      const names = todays.map(b => b.name).join(' & ');
+      document.getElementById('birthdayBannerTitle').textContent = 'Happy Birthday, ' + names + '!';
+      banner.classList.add('visible');
+    }
+
+    function renderBirthdays() {
+      const container = document.getElementById('birthdaysList');
+      const items = (state.birthdays || []).slice().sort((a, b) => daysUntilBirthday(a.monthDay) - daysUntilBirthday(b.monthDay));
+      if (!items.length) {
+        container.innerHTML = '<div class="empty-state">No squad birthdays saved yet. Add the first one on the left.</div>';
+        return;
+      }
+
+      const currentYear = new Date().getFullYear();
+      container.innerHTML = items.map(b => {
+        const diff = daysUntilBirthday(b.monthDay);
+        const isToday = diff === 0;
+        const countdownLabel = isToday ? 'Today · Birthday!' : (diff === 1 ? 'Tomorrow' : 'In ' + diff + ' days');
+        const ageNote = b.birthYear ? ' · Turning ' + (currentYear - b.birthYear + (diff > 0 && new Date().getMonth() + 1 > Number(b.monthDay.split('-')[0]) ? 1 : 0)) : '';
+        const wishes = Array.isArray(b.wishes) ? b.wishes : [];
+        const wishesHtml = isToday ? `
+          <div class="bday-wishes">
+            <div style="font-family:var(--font-mono);font-size:11px;color:var(--ink-3);">Birthday Wishes (${wishes.length})</div>
+            ${wishes.map(w => `
+              <div class="bday-wish-item">
+                <strong style="font-weight:600;color:var(--ink);">${escapeHtml(w.author)}</strong>: ${escapeHtml(w.text)}
+              </div>
+            `).join('')}
+            <form class="bday-wish-form" data-wish-form="${escapeHtml(b.id)}">
+              <input type="text" class="input-field" style="flex:1;min-width:180px;border-radius:var(--radius-inner);" required placeholder="Write a birthday wish for ${escapeHtml(b.name)}..." />
+              <button type="submit" class="btn-primary" style="padding:8px 16px;">Send Wish</button>
+            </form>
+          </div>
+        ` : '';
+
+        return `
+          <article class="bday-card ${isToday ? 'is-today' : ''}">
+            <div class="bday-top">
+              <div>
+                <h3 class="bday-name" style="display:inline;">${escapeHtml(b.name)}</h3>
+                ${b.handle ? `<span class="bday-handle">@${escapeHtml(b.handle)}</span>` : ''}
+              </div>
+              <span class="bday-countdown ${isToday ? 'today' : ''}">${countdownLabel}</span>
+            </div>
+            <div class="bday-meta">${escapeHtml(formatMonthDay(b.monthDay))}${ageNote}</div>
+            ${b.note ? `<p class="bday-note">${escapeHtml(b.note)}</p>` : ''}
+            <div class="bday-actions">
+              <button type="button" class="${isToday ? 'btn-accent' : 'btn-ghost'}" data-action="celebrate-bday" data-id="${escapeHtml(b.id)}">
+                ${isToday ? 'Celebrate & Play Song' : 'Preview Celebration & Song'}
+              </button>
+              <button type="button" class="btn-ghost" data-action="delete-bday" data-id="${escapeHtml(b.id)}" style="color:var(--ink-3);">Remove</button>
+            </div>
+            ${wishesHtml}
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderContent() {
+      const container = document.getElementById('contentList');
+      document.querySelectorAll('#contentFilters .chip').forEach(c => {
+        c.classList.toggle('active', c.dataset.ctype === (state.contentFilter || 'All'));
+      });
+
+      const items = (state.mustWatch || [])
+        .filter(item => (state.contentFilter || 'All') === 'All' || item.type === state.contentFilter)
+        .slice()
+        .sort((a, b) => (b.hypes || 0) - (a.hypes || 0));
+
+      if (!items.length) {
+        container.innerHTML = '<div class="empty-state">No must-watch picks under this format yet. Add one on the left.</div>';
+        return;
+      }
+
+      container.innerHTML = items.map(item => {
+        const hyped = state.currentUser && Array.isArray(item.hypers) && item.hypers.includes(state.currentUser);
+        const rawLink = (item.link || '').trim();
+        const isUrl = /^https?:\/\//i.test(rawLink);
+        const linkHtml = rawLink
+          ? (isUrl
+              ? `<a class="content-link" href="${escapeHtml(rawLink)}" target="_blank" rel="noopener noreferrer">Open Link ↗</a>`
+              : `<span style="font-family:var(--font-mono);font-size:11.5px;color:var(--ink-3);">Watch on: ${escapeHtml(rawLink)}</span>`)
+          : '';
+
+        return `
+          <article class="content-card ${item.watched ? 'watched' : ''}">
+            <div class="content-head">
+              <span><span class="content-tag">${escapeHtml(item.type)} · ${escapeHtml(item.tag)}</span> · ${escapeHtml(item.author)}</span>
+              <span>${escapeHtml(item.date)}</span>
+            </div>
+            <h3 class="content-title">${escapeHtml(item.title)}</h3>
+            <p class="content-reason">${escapeHtml(item.reason)}</p>
+            ${linkHtml}
+            <div class="content-foot">
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="react-pill ${hyped ? 'reacted' : ''}" data-action="hype-content" data-id="${escapeHtml(item.id)}">
+                  ▲ Must Watch (${item.hypes || 0})
+                </button>
+                <button type="button" class="btn-ghost" data-action="toggle-watched" data-id="${escapeHtml(item.id)}" style="padding:4px 11px;font-size:12px;">
+                  ${item.watched ? 'Watched ✓' : 'Mark Watched'}
+                </button>
+              </div>
+              <button type="button" class="btn-ghost" data-action="delete-content" data-id="${escapeHtml(item.id)}" style="padding:4px 10px;font-size:12px;color:var(--ink-3);">Remove</button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function computeMemberStats(user) {
+      const uname = user.username;
+      const dname = (user.displayName || '').toLowerCase();
+      const atHandle = '@' + uname;
+
+      const memoriesPosted = (state.memories || []).filter(m => {
+        const a = (m.author || '').toLowerCase();
+        return a === atHandle || (dname && a.includes(dname));
+      }).length;
+
+      const memoriesStamped = (state.memories || []).filter(m => {
+        if (!m.reactors) return false;
+        return Object.values(m.reactors).some(arr => Array.isArray(arr) && arr.includes(uname));
+      }).length;
+
+      const pollsVoted = (state.polls || []).filter(p => p.voters && p.voters[uname]).length;
+
+      const quotesActivity = (state.quotes || []).filter(q => {
+        const s = (q.speaker || '').toLowerCase();
+        const voted = Array.isArray(q.voters) && q.voters.includes(uname);
+        return voted || (dname && s.includes(dname));
+      }).length;
+
+      const watchActivity = (state.mustWatch || []).filter(c => {
+        const a = (c.author || '').toLowerCase();
+        const hyped = Array.isArray(c.hypers) && c.hypers.includes(uname);
+        return hyped || a === atHandle || (dname && a.includes(dname));
+      }).length;
+
+      const secretCosigns = (state.notes || []).filter(n => Array.isArray(n.cosigners) && n.cosigners.includes(uname)).length;
+
+      const bday = (state.birthdays || []).find(b => (b.handle || '').toLowerCase() === uname);
+      const isBirthdayToday = bday ? daysUntilBirthday(bday.monthDay) === 0 : false;
+
+      const badges = [
+        { id: 'founder', title: 'Founding Member', desc: 'Registered member of the archive', unlocked: true },
+        { id: 'voter', title: 'Verified Voter', desc: 'Cast a locked ballot in Squad Polls', unlocked: pollsVoted > 0 },
+        { id: 'keeper', title: 'Memory Keeper', desc: 'Posted or stamped a memory on the wall', unlocked: (memoriesPosted + memoriesStamped) > 0 },
+        { id: 'curator', title: 'Quote Curator', desc: 'Logged or upvoted in Hall of Quotes', unlocked: quotesActivity > 0 },
+        { id: 'scout', title: 'Watchlist Scout', desc: 'Contributed or upvoted in Must Watch', unlocked: watchActivity > 0 },
+        { id: 'cosigner', title: 'Secret Co-Signer', desc: 'Co-signed a note in Secret Drop', unlocked: secretCosigns > 0 },
+        { id: 'birthday', title: isBirthdayToday ? 'Birthday Star (Today!)' : 'Birthday Listed', desc: 'On the official Squad Birthdays list', unlocked: !!bday }
+      ];
+      const unlockedBeforeLegend = badges.filter(b => b.unlocked).length;
+      badges.push({
+        id: 'legend',
+        title: 'Archive Legend',
+        desc: 'Unlocked 4 or more squad badges',
+        unlocked: unlockedBeforeLegend >= 4
+      });
+
+      return {
+        memoriesPosted,
+        pollsVoted,
+        quotesActivity,
+        watchActivity,
+        bday,
+        isBirthdayToday,
+        badges,
+        unlockedCount: badges.filter(b => b.unlocked).length
+      };
+    }
+
+    function renderMembers() {
+      const grid = document.getElementById('membersGrid');
+      const users = state.users || [];
+      const cta = document.getElementById('membersCtaBtn');
+      if (cta) {
+        cta.textContent = state.currentUser ? 'Edit My Profile (@' + state.currentUser + ')' : 'Sign In / Create Member';
+      }
+      if (!users.length) {
+        grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1;">No members registered yet.</div>';
+        return;
+      }
+
+      grid.innerHTML = users.map(u => {
+        const stats = computeMemberStats(u);
+        const isMe = state.currentUser === u.username;
+        const initials = (u.displayName || u.username).slice(0, 2).toUpperCase();
+        const unlockedBadges = stats.badges.filter(b => b.unlocked).slice(0, 4);
+        const bdayStr = stats.bday ? ' · Bday ' + formatMonthDay(stats.bday.monthDay) : '';
+
+        return `
+          <article class="member-dir-card ${isMe ? 'is-me' : ''}">
+            <div class="member-dir-top">
+              <div class="profile-avatar-lg">${escapeHtml(initials)}</div>
+              <div>
+                <h3 class="member-dir-name">${escapeHtml(u.displayName || u.username)}</h3>
+                <div class="member-dir-sub">@${escapeHtml(u.username)} · ${escapeHtml(u.roleTitle || 'Squad Member')}${escapeHtml(bdayStr)}</div>
+              </div>
+            </div>
+            <p class="member-dir-bio">${escapeHtml(u.bio || 'Member of The Gangleaders Private Archive.')}</p>
+            <div class="badge-strip">
+              ${unlockedBadges.map(b => `<span class="badge-pill unlocked">${escapeHtml(b.title)}</span>`).join('')}
+            </div>
+            <div class="member-stat-row">
+              <span>${stats.unlockedCount}/${stats.badges.length} badges</span>
+              <span>${stats.pollsVoted} polls voted</span>
+              <span>${stats.memoriesPosted} memories</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:2px;">
+              <button type="button" class="${isMe ? 'btn-accent' : 'btn-ghost'}" data-action="open-profile" data-user="${escapeHtml(u.username)}" style="padding:6px 14px;font-size:12.5px;">
+                ${isMe ? 'View & Edit Profile' : 'View Profile & Badges'}
+              </button>
+              ${isMe ? '<span style="font-family:var(--font-mono);font-size:11px;color:var(--accent);">Signed In</span>' : ''}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderProfileModal(username) {
+      const user = (state.users || []).find(u => u.username === username);
+      if (!user) return;
+      const stats = computeMemberStats(user);
+      const isMe = state.currentUser === user.username;
+      const initials = (user.displayName || user.username).slice(0, 2).toUpperCase();
+
+      const av = document.getElementById('profileModalAvatar');
+      av.textContent = initials;
+      av.classList.toggle('active-user', isMe);
+      document.getElementById('profileModalName').textContent = user.displayName || user.username;
+      document.getElementById('profileModalHandle').textContent = '@' + user.username + ' · ' + (user.roleTitle || 'Squad Member') + ' · Joined ' + (user.joined || 'Dec 2026');
+      document.getElementById('profileModalBio').textContent = user.bio || 'Member of The Gangleaders Private Archive.';
+
+      const qEl = document.getElementById('profileModalQuote');
+      qEl.textContent = user.favoriteQuote ? '"' + user.favoriteQuote + '"' : '';
+      qEl.style.display = user.favoriteQuote ? 'block' : 'none';
+
+      const bEl = document.getElementById('profileModalBirthday');
+      if (stats.bday) {
+        bEl.textContent = stats.isBirthdayToday
+          ? 'Birthday: Today (' + formatMonthDay(stats.bday.monthDay) + ')!'
+          : 'Birthday: ' + formatMonthDay(stats.bday.monthDay) + ' (in ' + daysUntilBirthday(stats.bday.monthDay) + ' days)';
+        bEl.style.display = 'block';
+      } else {
+        bEl.style.display = 'none';
+      }
+
+      document.getElementById('profileStatsGrid').innerHTML = `
+        <div class="profile-stat-box"><div class="profile-stat-num">${stats.unlockedCount}</div><div class="profile-stat-lbl">Badges</div></div>
+        <div class="profile-stat-box"><div class="profile-stat-num">${stats.pollsVoted}</div><div class="profile-stat-lbl">Polls Voted</div></div>
+        <div class="profile-stat-box"><div class="profile-stat-num">${stats.memoriesPosted}</div><div class="profile-stat-lbl">Memories</div></div>
+        <div class="profile-stat-box"><div class="profile-stat-num">${stats.watchActivity}</div><div class="profile-stat-lbl">Watch Picks</div></div>
+      `;
+
+      document.getElementById('profileBadgeCount').textContent = stats.unlockedCount + '/' + stats.badges.length;
+      document.getElementById('profileBadgeGrid').innerHTML = stats.badges.map(b => `
+        <div class="badge-tile ${b.unlocked ? 'unlocked' : ''}">
+          <div class="badge-tile-title">
+            <span>${escapeHtml(b.title)}</span>
+            <span style="font-family:var(--font-mono);font-size:10px;">${b.unlocked ? 'Unlocked' : 'Locked'}</span>
+          </div>
+          <div class="badge-tile-desc">${escapeHtml(b.desc)}</div>
+        </div>
+      `).join('');
+
+      const editWrap = document.getElementById('profileEditWrap');
+      editWrap.style.display = isMe ? 'block' : 'none';
+      if (isMe) {
+        document.getElementById('editDisplayName').value = user.displayName || user.username;
+        document.getElementById('editRoleTitle').value = user.roleTitle || '';
+        document.getElementById('editBio').value = user.bio || '';
+        document.getElementById('editQuote').value = user.favoriteQuote || '';
+      }
+    }
+
+    function openProfileModal(username) {
+      activeProfileUser = username;
+      renderProfileModal(username);
+      document.getElementById('profileModal').classList.add('open');
+      animateModalOpen('profileModal');
+    }
+
+    function renderContactInbox() {
+      const list = document.getElementById('contactInboxList');
+      const countEl = document.getElementById('contactInboxCount');
+      const msgs = state.contactMessages || [];
+      if (countEl) countEl.textContent = msgs.length;
+      if (!msgs.length) {
+        list.innerHTML = '<div class="empty-state" style="padding:20px;">No messages sent yet. Use the Contact Us form on the left to reach Bhargab.</div>';
+        return;
+      }
+      list.innerHTML = msgs.map(m => `
+        <div class="contact-msg-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-family:var(--font-mono);font-size:11px;color:var(--ink-3);margin-bottom:4px;">
+            <span><strong style="color:var(--accent);font-weight:500;">${escapeHtml(m.topic)}</strong> · ${escapeHtml(m.name)}${m.reply ? ' (' + escapeHtml(m.reply) + ')' : ''}</span>
+            <span>${escapeHtml(m.time)}</span>
+          </div>
+          <div style="color:var(--ink-2);margin-bottom:6px;white-space:pre-wrap;">${escapeHtml(m.message)}</div>
+          <button type="button" class="btn-ghost" data-action="dismiss-contact" data-id="${escapeHtml(m.id)}" style="padding:3px 9px;font-size:11px;color:var(--ink-3);">Dismiss</button>
+        </div>
+      `).join('');
+    }
+
+    function renderQna() {
+      const container = document.getElementById('qnaList');
+      document.querySelectorAll('#qnaFilters .chip').forEach(c => {
+        c.classList.toggle('active', c.dataset.qfilter === (state.qnaFilter || 'All'));
+      });
+
+      const items = (state.qna || []).filter(q => {
+        const hasAns = Array.isArray(q.answers) && q.answers.length > 0;
+        if (state.qnaFilter === 'Answered') return hasAns;
+        if (state.qnaFilter === 'Unanswered') return !hasAns;
+        return true;
+      });
+
+      if (!items.length) {
+        container.innerHTML = '<div class="empty-state">No questions under this filter yet. Ask one on the left!</div>';
+        return;
+      }
+
+      container.innerHTML = items.map(q => {
+        const answers = Array.isArray(q.answers) ? q.answers : [];
+        const answersHtml = answers.length
+          ? `<div class="qna-answers">
+               ${answers.map(a => `
+                 <div class="qna-answer-item ${a.isAdmin ? 'by-admin' : ''}">
+                   <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;font-family:var(--font-mono);font-size:11px;color:var(--ink-3);margin-bottom:4px;">
+                     <span><strong style="color:var(--ink);font-weight:600;">${escapeHtml(a.author)}</strong> ${a.isAdmin ? '<span class="admin-tag" style="margin-left:4px;">Admin</span>' : ''}</span>
+                     <span>${escapeHtml(a.time)}</span>
+                   </div>
+                   <div>${escapeHtml(a.text)}</div>
+                 </div>
+               `).join('')}
+             </div>`
+          : '<div style="font-family:var(--font-mono);font-size:11.5px;color:var(--ink-3);">No answers yet — be the first to reply below.</div>';
+
+        return `
+          <article class="qna-card">
+            <div class="content-head">
+              <span><span class="content-tag">${escapeHtml(q.category)}</span> · Asked by ${escapeHtml(q.asker || 'Anonymous')}</span>
+              <div style="display:flex;gap:8px;align-items:center;">
+                <span>${escapeHtml(q.date)}</span>
+                ${isAdminUser() ? `<button type="button" class="admin-del-btn" data-action="admin-del-qna" data-id="${escapeHtml(q.id)}">Delete</button>` : ''}
+              </div>
+            </div>
+            <h3 class="qna-question">${escapeHtml(q.question)}</h3>
+            ${answersHtml}
+            <form class="qna-reply-form" data-qna-reply="${escapeHtml(q.id)}">
+              <input type="text" class="input-field" style="flex:1;min-width:190px;border-radius:var(--radius-inner);" required placeholder="${isAdminUser() ? 'Reply as Admin Bhargab...' : 'Write an answer...'}" />
+              <button type="submit" class="btn-primary" style="padding:7px 15px;font-size:13px;">Answer</button>
+            </form>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderAdminConsole() {
+      const statsEl = document.getElementById('adminStatsGrid');
+      const unanswered = (state.qna || []).filter(q => !q.answers || !q.answers.length).length;
+      statsEl.innerHTML = `
+        <div class="profile-stat-box"><div class="profile-stat-num">${(state.users || []).length}</div><div class="profile-stat-lbl">Members</div></div>
+        <div class="profile-stat-box"><div class="profile-stat-num">${state.memories.length}</div><div class="profile-stat-lbl">Memories</div></div>
+        <div class="profile-stat-box"><div class="profile-stat-num">${unanswered}</div><div class="profile-stat-lbl">Open Q&amp;A</div></div>
+        <div class="profile-stat-box"><div class="profile-stat-num">${(state.contactMessages || []).length}</div><div class="profile-stat-lbl">Messages</div></div>
+      `;
+
+      const lockBtn = document.getElementById('toggleLockdownBtn');
+      lockBtn.textContent = state.siteLocked ? 'Disable Lockdown' : 'Enable Lockdown';
+
+      const listEl = document.getElementById('adminMembersList');
+      listEl.innerHTML = (state.users || []).map(u => `
+        <div class="admin-member-row">
+          <div>
+            <strong>${escapeHtml(u.displayName || u.username)}</strong>
+            <span style="font-family:var(--font-mono);font-size:11.5px;color:var(--ink-3);margin-left:6px;">@${escapeHtml(u.username)}</span>
+            ${u.isAdmin ? '<span class="admin-tag" style="margin-left:6px;">Admin</span>' : ''}
+          </div>
+          ${u.isAdmin ? '<span style="font-family:var(--font-mono);font-size:11px;color:var(--ink-3);">Protected</span>' : `<button type="button" class="admin-del-btn" data-action="admin-del-user" data-user="${escapeHtml(u.username)}">Remove</button>`}
+        </div>
+      `).join('');
+    }
+
+    function openAdminPinSetupModal() {
+      closeNavDrawer();
+      document.getElementById('adminPinSetupForm').reset();
+      const errEl = document.getElementById('adminPinSetupError');
+      errEl.style.display = 'none';
+      errEl.textContent = '';
+      document.getElementById('adminPinSetupModal').classList.add('open');
+      animateModalOpen('adminPinSetupModal');
+    }
+
+    function openAdminModal() {
+      if (!state.adminPinSet) {
+        openAdminPinSetupModal();
+        return;
+      }
+      if (!isAdminUser()) {
+        openAuthModal('Admin access is restricted to Bhargab. Sign in with handle "bhargab" and your Admin PIN.');
+        return;
+      }
+      closeNavDrawer();
+      renderAdminConsole();
+      document.getElementById('adminModal').classList.add('open');
+      animateModalOpen('adminModal');
+    }
+
+    function renderLightbox() {
+      const mem = state.memories.find(m => m.id === activeLightboxId);
+      if (!mem) return;
+      document.getElementById('lbTitle').textContent = mem.title;
+      document.getElementById('lbMeta').textContent = mem.category + ' · ' + mem.author + ' · ' + formatShortDate(mem.date);
+      document.getElementById('lbImage').src = mem.image;
+      document.getElementById('lbCaption').textContent = mem.caption;
+      document.getElementById('lbCommentCount').textContent = mem.comments.length;
+
+      document.getElementById('lbReactions').innerHTML = REACTION_LABELS.map(r => {
+        const count = (mem.reactions && mem.reactions[r.key]) || 0;
+        const active = state.currentUser && mem.reactors && Array.isArray(mem.reactors[r.key]) && mem.reactors[r.key].includes(state.currentUser) ? 'reacted' : '';
+        return `<button type="button" class="react-pill ${active}" data-action="react" data-id="${escapeHtml(mem.id)}" data-key="${r.key}">${r.label} ${count}</button>`;
+      }).join('');
+
+      const commentsEl = document.getElementById('lbComments');
+      if (!mem.comments.length) {
+        commentsEl.innerHTML = '<div class="empty-state" style="padding:18px;">No comments yet. Start the thread below.</div>';
+      } else {
+        commentsEl.innerHTML = mem.comments.map(c => `
+          <div class="comment-item">
+            <div class="comment-author">${escapeHtml(c.author)} · ${escapeHtml(c.time)}</div>
+            <div>${escapeHtml(c.text)}</div>
+          </div>
+        `).join('');
+      }
+    }
+
+    // ---- ANIME.JS v5.1.0 MOTION ENGINE ----
+    function canAnimate() {
+      if (!state.motionEnabled || typeof window.anime === 'undefined') return false;
+      if (!window.anime.spring && typeof window.anime.createSpring === 'function') {
+        window.anime.spring = window.anime.createSpring;
+      }
+      try {
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
+      } catch (e) {}
+      return true;
+    }
+
+    function playIntroChoreography() {
+      if (!canAnimate()) return;
+      const { animate, stagger, spring, svg } = window.anime;
+      animate('#mastheadLeft > *', {
+        opacity: [0, 1],
+        translateY: [20, 0],
+        duration: 600,
+        delay: stagger(85),
+        ease: 'outExpo'
+      });
+      try {
+        const drawables = svg.createDrawable('.seal-stroke');
+        animate(drawables, {
+          draw: ['0 0', '0 1'],
+          duration: 740,
+          delay: stagger(65, { start: 180 }),
+          ease: 'inOutQuad'
+        });
+      } catch (e) {}
+      animate('#principalSeal', {
+        scale: [0.78, 1],
+        rotate: [-14, 0],
+        duration: 640,
+        delay: 160,
+        ease: spring({ mass: 1, stiffness: 210, damping: 15 })
+      });
+      animateActiveCards();
+    }
+
+    function animateStampImpact() {
+      if (!canAnimate()) return;
+      const { animate, spring, svg } = window.anime;
+      animate('#principalSeal', {
+        scale: [1.34, 1],
+        rotate: [-14, 0],
+        duration: 540,
+        ease: spring({ mass: 0.9, stiffness: 260, damping: 14 })
+      });
+      animate('#decreeText', {
+        opacity: [0.25, 1],
+        translateY: [6, 0],
+        duration: 360,
+        ease: 'outQuad'
+      });
+      try {
+        const drawables = svg.createDrawable('.seal-stroke');
+        animate(drawables, { draw: ['0 0', '0 1'], duration: 480, ease: 'outQuad' });
+      } catch (e) {}
+    }
+
+    function animateActiveCards() {
+      if (!canAnimate()) return;
+      const { animate, stagger, spring } = window.anime;
+      const activePanel = document.querySelector('.view-panel.active');
+      if (!activePanel) return;
+      const items = activePanel.querySelectorAll('.memory-card, .note-card, .quote-card, .poll-card, .capsule-card, .bday-card, .content-card, .member-dir-card, .qna-card');
+      if (!items.length) return;
+      if (state.activeTab === 'memories' && state.scrapbook) {
+        const angles = [-2.1, 1.8, -1.1, 1.5, -1.6];
+        items.forEach((card, idx) => {
+          animate(card, {
+            opacity: [0, 1],
+            translateY: [24, 0],
+            rotate: [0, angles[idx % angles.length]],
+            delay: idx * 70,
+            ease: spring({ mass: 1, stiffness: 170, damping: 14 })
+          });
+        });
+      } else {
+        animate(items, {
+          opacity: [0, 1],
+          translateY: [16, 0],
+          rotate: 0,
+          duration: 460,
+          delay: stagger(60),
+          ease: 'outExpo'
+        });
+      }
+    }
+
+    function animatePop(el) {
+      if (!canAnimate() || !el) return;
+      const { animate, spring } = window.anime;
+      animate(el, {
+        scale: [1, 1.2, 1],
+        duration: 380,
+        ease: spring({ mass: 0.7, stiffness: 320, damping: 14 })
+      });
+    }
+
+    function animateModalOpen(modalId) {
+      if (!canAnimate()) return;
+      const card = document.querySelector('#' + modalId + ' .modal-card');
+      if (!card) return;
+      const { animate, spring } = window.anime;
+      animate(card, {
+        opacity: [0, 1],
+        scale: [0.94, 1],
+        translateY: [12, 0],
+        duration: 400,
+        ease: spring({ mass: 0.85, stiffness: 240, damping: 18 })
+      });
+    }
+
+    function animatePollBars() {
+      if (!canAnimate()) return;
+      const { animate } = window.anime;
+      document.querySelectorAll('#pollsList .poll-bar').forEach(bar => {
+        const targetW = bar.style.width || '0%';
+        animate(bar, { width: ['0%', targetW], duration: 520, ease: 'outExpo' });
+      });
+    }
+
+    // ---- BIRTHDAY CELEBRATION ENGINE (CONFETTI + ANIME.JS + WEB AUDIO SONG) ----
+    let confettiParticles = [];
+    let confettiRaf = null;
+    let songAudioCtx = null;
+    let songTimers = [];
+    let songPlaying = false;
+    let songEqInterval = null;
+
+    function launchConfettiBurst(count) {
+      const canvas = document.getElementById('confettiCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const palette = ['#B83B28', '#D99B38', '#171512', '#5B7A62', '#DF5A45', '#E8D8B9'];
+      const total = count || 120;
+      for (let i = 0; i < total; i++) {
+        const fromLeft = i % 2 === 0;
+        confettiParticles.push({
+          x: fromLeft ? canvas.width * 0.2 : canvas.width * 0.8,
+          y: canvas.height * 0.42,
+          vx: (fromLeft ? 1 : -1) * (2 + Math.random() * 8) + (Math.random() - 0.5) * 6,
+          vy: -(6 + Math.random() * 11),
+          w: 6 + Math.random() * 6,
+          h: 4 + Math.random() * 5,
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.24,
+          color: palette[i % palette.length],
+          life: 160 + Math.random() * 90
+        });
+      }
+
+      if (confettiRaf) cancelAnimationFrame(confettiRaf);
+      function tick() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        confettiParticles = confettiParticles.filter(p => p.life > 0 && p.y < canvas.height + 30);
+        for (const p of confettiParticles) {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.24;
+          p.vx *= 0.99;
+          p.rot += p.vrot;
+          p.life -= 1;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.globalAlpha = Math.min(1, p.life / 35);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        }
+        if (confettiParticles.length > 0) {
+          confettiRaf = requestAnimationFrame(tick);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          confettiRaf = null;
+        }
+      }
+      confettiRaf = requestAnimationFrame(tick);
+    }
+
+    function stopConfetti() {
+      if (confettiRaf) {
+        cancelAnimationFrame(confettiRaf);
+        confettiRaf = null;
+      }
+      confettiParticles = [];
+      const canvas = document.getElementById('confettiCanvas');
+      if (canvas) {
+        const ctx = canvas.getContext('2d');
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+    }
+
+    function stopBirthdaySong() {
+      songTimers.forEach(t => clearTimeout(t));
+      songTimers = [];
+      if (songEqInterval) {
+        clearInterval(songEqInterval);
+        songEqInterval = null;
+      }
+      songPlaying = false;
+      const btn = document.getElementById('toggleSongBtn');
+      const status = document.getElementById('songStatusText');
+      if (btn) btn.textContent = 'Play Birthday Song';
+      if (status) status.textContent = 'Happy Birthday Chime · Ready';
+      document.querySelectorAll('#songEqBars .eq-bar').forEach(b => { b.style.height = '5px'; });
+    }
+
+    function playBirthdaySong() {
+      stopBirthdaySong();
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) {
+        showToast('Web Audio is not supported in this browser.');
+        return;
+      }
+      if (!songAudioCtx) songAudioCtx = new AudioCtx();
+      if (songAudioCtx.state === 'suspended') {
+        songAudioCtx.resume().catch(() => {});
+      }
+
+      // Traditional "Happy Birthday to You" in F Major (frequency in Hz, duration in beats)
+      const F = {
+        C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.00,
+        A4: 440.00, Bb4: 466.16, C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46,
+        F3: 174.61, C3: 130.81, Bb3: 233.08
+      };
+      const melody = [
+        [F.C4, 0.75, F.F3], [F.C4, 0.25, 0], [F.D4, 1.0, F.F3], [F.C4, 1.0, 0], [F.F4, 1.0, F.F3], [F.E4, 2.0, F.C3],
+        [F.C4, 0.75, F.C3], [F.C4, 0.25, 0], [F.D4, 1.0, F.C3], [F.C4, 1.0, 0], [F.G4, 1.0, F.C3], [F.F4, 2.0, F.F3],
+        [F.C4, 0.75, F.F3], [F.C4, 0.25, 0], [F.C5, 1.0, F.F3], [F.A4, 1.0, 0], [F.F4, 1.0, F.Bb3], [F.E4, 1.0, 0], [F.D4, 1.5, F.Bb3],
+        [F.Bb4, 0.75, F.Bb3], [F.Bb4, 0.25, 0], [F.A4, 1.0, F.F3], [F.F4, 1.0, F.C3], [F.G4, 1.0, F.C3], [F.F4, 2.2, F.F3]
+      ];
+
+      const beatSec = 0.42;
+      songPlaying = true;
+      document.getElementById('toggleSongBtn').textContent = 'Stop Song';
+      document.getElementById('songStatusText').textContent = 'Playing Happy Birthday...';
+
+      songEqInterval = setInterval(() => {
+        document.querySelectorAll('#songEqBars .eq-bar').forEach(b => {
+          b.style.height = (4 + Math.floor(Math.random() * 11)) + 'px';
+        });
+      }, 140);
+
+      let offsetMs = 40;
+      melody.forEach(([freq, beats, bass]) => {
+        const durSec = beats * beatSec;
+        const timer = setTimeout(() => {
+          if (!songPlaying || !songAudioCtx) return;
+          const now = songAudioCtx.currentTime;
+          // Lead warm chime (triangle + soft sine overtone)
+          const osc = songAudioCtx.createOscillator();
+          const overtone = songAudioCtx.createOscillator();
+          const gain = songAudioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, now);
+          overtone.type = 'sine';
+          overtone.frequency.setValueAtTime(freq * 2, now);
+          const ovGain = songAudioCtx.createGain();
+          ovGain.gain.setValueAtTime(0.08, now);
+
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.exponentialRampToValueAtTime(0.22, now + 0.025);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + durSec * 0.95);
+
+          osc.connect(gain);
+          overtone.connect(ovGain);
+          ovGain.connect(gain);
+          gain.connect(songAudioCtx.destination);
+
+          osc.start(now);
+          overtone.start(now);
+          osc.stop(now + durSec);
+          overtone.stop(now + durSec);
+
+          if (bass) {
+            const bOsc = songAudioCtx.createOscillator();
+            const bGain = songAudioCtx.createGain();
+            bOsc.type = 'sine';
+            bOsc.frequency.setValueAtTime(bass, now);
+            bGain.gain.setValueAtTime(0.001, now);
+            bGain.gain.exponentialRampToValueAtTime(0.10, now + 0.04);
+            bGain.gain.exponentialRampToValueAtTime(0.001, now + durSec * 1.4);
+            bOsc.connect(bGain);
+            bGain.connect(songAudioCtx.destination);
+            bOsc.start(now);
+            bOsc.stop(now + durSec * 1.45);
+          }
+        }, offsetMs);
+        songTimers.push(timer);
+        offsetMs += Math.round(durSec * 1000);
+      });
+
+      const endTimer = setTimeout(() => {
+        stopBirthdaySong();
+        document.getElementById('songStatusText').textContent = 'Happy Birthday Chime · Finished';
+      }, offsetMs + 200);
+      songTimers.push(endTimer);
+    }
+
+    function openCelebrationModal(bday, autoPlaySong) {
+      const targetName = bday ? bday.name : 'Squad Legend';
+      const isToday = bday ? daysUntilBirthday(bday.monthDay) === 0 : true;
+      document.getElementById('celebrationKicker').textContent = isToday ? "Today's Squad Birthday" : 'Birthday Celebration Preview';
+      document.getElementById('celebrationTitle').textContent = 'Happy Birthday, ' + targetName + '!';
+      document.getElementById('celebrationSub').textContent = bday && bday.note
+        ? bday.note + ' — Cheers from everyone in The Gangleaders.'
+        : 'Wishing you an unforgettable year ahead from everyone in The Gangleaders.';
+
+      document.getElementById('celebrationModal').classList.add('open');
+      animateModalOpen('celebrationModal');
+      launchConfettiBurst(140);
+
+      if (canAnimate()) {
+        const { animate, stagger, spring, svg } = window.anime;
+        try {
+          const drawables = svg.createDrawable('.cake-stroke');
+          animate(drawables, {
+            draw: ['0 0', '0 1'],
+            duration: 900,
+            delay: stagger(70),
+            ease: 'inOutQuad'
+          });
+        } catch (e) {}
+        animate('#cakeStage', {
+          scale: [0.65, 1],
+          rotate: [-10, 0],
+          duration: 720,
+          ease: spring({ mass: 0.9, stiffness: 200, damping: 13 })
+        });
+        animate('.cake-flame', {
+          scale: [0.85, 1.18, 0.92, 1.12, 1],
+          translateY: [0, -2, 0],
+          duration: 1200,
+          delay: stagger(110),
+          ease: 'inOutSine'
+        });
+        animate('#celebrationTitle', {
+          opacity: [0, 1],
+          translateY: [16, 0],
+          duration: 600,
+          delay: 140,
+          ease: 'outExpo'
+        });
+      }
+
+      if (autoPlaySong) {
+        playBirthdaySong();
+      }
+    }
+
+    function closeCelebrationModal() {
+      stopBirthdaySong();
+      stopConfetti();
+      document.getElementById('celebrationModal').classList.remove('open');
+    }
+
+    function openNavDrawer() {
+      const drawer = document.getElementById('navDrawer');
+      const backdrop = document.getElementById('navDrawerBackdrop');
+      const btn = document.getElementById('menuToggleBtn');
+      drawer.classList.add('open');
+      backdrop.classList.add('open');
+      if (btn) btn.setAttribute('aria-expanded', 'true');
+      if (canAnimate()) {
+        window.anime.animate(drawer, {
+          translateX: ['-100%', '0%'],
+          duration: 320,
+          ease: 'outExpo'
+        });
+      }
+    }
+
+    function closeNavDrawer() {
+      const drawer = document.getElementById('navDrawer');
+      const backdrop = document.getElementById('navDrawerBackdrop');
+      const btn = document.getElementById('menuToggleBtn');
+      drawer.classList.remove('open');
+      backdrop.classList.remove('open');
+      if (btn) btn.setAttribute('aria-expanded', 'false');
+    }
+
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      closeNavDrawer();
+      saveState();
+      renderAll();
+      animateActiveCards();
+      if (tabName === 'polls') animatePollBars();
+    }
+
+    function syncMotionButton() {
+      document.getElementById('motionToggleBtn').textContent = 'Motion: ' + (state.motionEnabled ? 'On' : 'Off');
+    }
+
+    // ---- AUTH HELPERS ----
+    function openAuthModal(promptText) {
+      document.getElementById('authPromptNote').textContent =
+        promptText || 'Sign in with your squad handle so every member gets exactly one locked vote per poll and quote.';
+      document.getElementById('authError').style.display = 'none';
+      document.getElementById('authForm').reset();
+      document.getElementById('authModal').classList.add('open');
+      animateModalOpen('authModal');
+      document.getElementById('authUsername').focus();
+    }
+
+    function requireLogin(promptText) {
+      if (state.currentUser) return true;
+      openAuthModal(promptText);
+      return false;
+    }
+
+    function setAuthMode(mode) {
+      authMode = mode;
+      document.getElementById('authTabLogin').classList.toggle('active', mode === 'login');
+      document.getElementById('authTabSignup').classList.toggle('active', mode === 'signup');
+      document.getElementById('authSubmitBtn').textContent = mode === 'login' ? 'Sign In' : 'Create & Sign In';
+      document.getElementById('authError').style.display = 'none';
+    }
+
+    // ---- EVENT LISTENERS ----
+    document.getElementById('themeToggleBtn').addEventListener('click', () => {
+      state.theme = state.theme === 'night' ? 'daylight' : 'night';
+      saveState();
+      renderAll();
+    });
+
+    document.getElementById('motionToggleBtn').addEventListener('click', () => {
+      state.motionEnabled = !state.motionEnabled;
+      saveState();
+      syncMotionButton();
+      showToast(state.motionEnabled ? 'Anime.js motion enabled.' : 'Reduced motion enabled.');
+    });
+
+    document.getElementById('replayMotionBtn').addEventListener('click', () => {
+      if (!state.motionEnabled) {
+        state.motionEnabled = true;
+        saveState();
+        syncMotionButton();
+      }
+      playIntroChoreography();
+      showToast('Replayed Anime.js intro.');
+    });
+
+    document.getElementById('nextDecreeBtn').addEventListener('click', () => {
+      state.decreeIndex = (state.decreeIndex + 1) % DECREES.length;
+      saveState();
+      renderAll();
+      animateStampImpact();
+      showToast('Principal Sir issued a new stamp.');
+    });
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    document.getElementById('jumpSecretBtn').addEventListener('click', () => {
+      switchTab('notes');
+      document.getElementById('noteBody').focus();
+    });
+
+    document.getElementById('memoryFilters').addEventListener('click', e => {
+      const btn = e.target.closest('[data-cat]');
+      if (!btn) return;
+      state.memoryCategory = btn.dataset.cat;
+      saveState();
+      renderMemories();
+      animateActiveCards();
+    });
+
+    document.getElementById('memorySearch').addEventListener('input', () => renderMemories());
+
+    document.getElementById('layoutToggleBtn').addEventListener('click', () => {
+      state.scrapbook = !state.scrapbook;
+      saveState();
+      renderMemories();
+      animateActiveCards();
+    });
+
+    document.getElementById('noteFilters').addEventListener('click', e => {
+      const btn = e.target.closest('[data-stamp]');
+      if (!btn) return;
+      state.noteFilter = btn.dataset.stamp;
+      saveState();
+      renderNotes();
+      animateActiveCards();
+    });
+
+    document.getElementById('authActionBtn').addEventListener('click', () => {
+      if (state.currentUser) {
+        const prev = state.currentUser;
+        state.currentUser = null;
+        saveState();
+        renderAll();
+        showToast('Signed out of @' + prev + '.');
+      } else {
+        openAuthModal();
+      }
+    });
+
+    document.getElementById('closeAuthModalBtn').addEventListener('click', () => {
+      document.getElementById('authModal').classList.remove('open');
+    });
+    document.getElementById('authTabLogin').addEventListener('click', () => setAuthMode('login'));
+    document.getElementById('authTabSignup').addEventListener('click', () => setAuthMode('signup'));
+
+    document.getElementById('authForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const rawUser = document.getElementById('authUsername').value.trim().toLowerCase().replace(/^@/, '');
+      const pin = document.getElementById('authPin').value.trim();
+      const errEl = document.getElementById('authError');
+
+      if (!/^[a-z0-9_]{2,20}$/.test(rawUser)) {
+        errEl.textContent = 'Handle must be 2–20 letters, numbers, or underscores.';
+        errEl.style.display = 'block';
+        return;
+      }
+      if (pin.length < 4) {
+        errEl.textContent = 'PIN must be at least 4 characters.';
+        errEl.style.display = 'block';
+        return;
+      }
+
+      state.users = state.users || [];
+      const existing = state.users.find(u => u.username === rawUser);
+      const hashed = hashPin(rawUser, pin);
+
+      if (authMode === 'login') {
+        if (rawUser === 'bhargab' && !state.adminPinSet) {
+          document.getElementById('authModal').classList.remove('open');
+          openAdminPinSetupModal();
+          return;
+        }
+        if (!existing || !existing.pinHash || existing.pinHash !== hashed) {
+          errEl.textContent = 'Invalid handle or PIN. Check your credentials or create a new member account.';
+          errEl.style.display = 'block';
+          return;
+        }
+        state.currentUser = existing.username;
+      } else {
+        if (existing) {
+          errEl.textContent = 'Handle @' + rawUser + ' is already taken. Sign in instead.';
+          errEl.style.display = 'block';
+          return;
+        }
+        state.users.push({
+          username: rawUser,
+          pinHash: hashed,
+          displayName: rawUser.charAt(0).toUpperCase() + rawUser.slice(1),
+          roleTitle: 'Squad Member',
+          bio: 'Member of The Gangleaders Private Archive.',
+          favoriteQuote: '',
+          joined: new Date().toLocaleDateString('en-US', { month: 'short', year: 'numeric' })
+        });
+        state.currentUser = rawUser;
+      }
+
+      saveState();
+      document.getElementById('authModal').classList.remove('open');
+      renderAll();
+      showToast('Signed in as @' + state.currentUser + '.');
+    });
+
+    document.addEventListener('click', e => {
+      const target = e.target.closest('[data-action]');
+      if (!target) return;
+      const action = target.dataset.action;
+
+      if (action === 'react') {
+        if (!requireLogin('Sign in to stamp reactions on memories.')) return;
+        const mem = state.memories.find(m => m.id === target.dataset.id);
+        const key = target.dataset.key;
+        if (!mem) return;
+        mem.reactors = mem.reactors || { legend: [], core: [], cursed: [], laugh: [] };
+        mem.reactors[key] = mem.reactors[key] || [];
+        if (mem.reactors[key].includes(state.currentUser)) {
+          showToast('Already stamped "' + key + '" as @' + state.currentUser + '.');
+          return;
+        }
+        mem.reactors[key].push(state.currentUser);
+        mem.reactions[key] = (mem.reactions[key] || 0) + 1;
+        saveState();
+        renderMemories();
+        if (activeLightboxId === mem.id) renderLightbox();
+        const sel = '[data-action="react"][data-id="' + mem.id + '"][data-key="' + key + '"]';
+        animatePop(document.querySelector(sel));
+      }
+
+      if (action === 'open-lightbox') {
+        activeLightboxId = target.dataset.id;
+        renderLightbox();
+        document.getElementById('lightboxModal').classList.add('open');
+        animateModalOpen('lightboxModal');
+      }
+
+      if (action === 'toggle-veil') {
+        const note = state.notes.find(n => n.id === target.dataset.id);
+        if (!note || !note.veiled) return;
+        note.revealed = !note.revealed;
+        saveState();
+        renderNotes();
+      }
+
+      if (action === 'cosign') {
+        if (!requireLogin('Sign in to co-sign anonymous notes (1 per member).')) return;
+        const note = state.notes.find(n => n.id === target.dataset.id);
+        if (!note) return;
+        note.cosigners = note.cosigners || [];
+        if (note.cosigners.includes(state.currentUser)) {
+          showToast('Already co-signed as @' + state.currentUser + '.');
+          return;
+        }
+        note.cosigners.push(state.currentUser);
+        note.cosigns += 1;
+        saveState();
+        renderNotes();
+        animatePop(document.querySelector('[data-action="cosign"][data-id="' + note.id + '"]'));
+      }
+
+      if (action === 'vote-quote') {
+        if (!requireLogin('Sign in to upvote quotes (1 vote per member).')) return;
+        const q = state.quotes.find(item => item.id === target.dataset.id);
+        if (!q) return;
+        q.voters = q.voters || [];
+        if (q.voters.includes(state.currentUser)) {
+          showToast('Already upvoted this quote as @' + state.currentUser + '.');
+          return;
+        }
+        q.voters.push(state.currentUser);
+        q.votes += 1;
+        saveState();
+        renderQuotes();
+        animatePop(document.querySelector('[data-action="vote-quote"][data-id="' + q.id + '"]'));
+      }
+
+      if (action === 'vote-poll') {
+        if (!requireLogin('Sign in to cast your locked vote on this poll.')) return;
+        const poll = state.polls.find(p => p.id === target.dataset.poll);
+        if (!poll) return;
+        poll.voters = poll.voters || {};
+        if (poll.voters[state.currentUser]) {
+          showToast('Already voted on this poll as @' + state.currentUser + ' — 1 vote per member.');
+          return;
+        }
+        const optId = target.dataset.opt;
+        const next = poll.options.find(o => o.id === optId);
+        if (next) {
+          next.votes += 1;
+          poll.voters[state.currentUser] = optId;
+        }
+        saveState();
+        renderPolls();
+        renderMemberCard();
+        animatePollBars();
+        showToast('Vote locked for @' + state.currentUser + '.');
+      }
+
+      if (action === 'toggle-capsule') {
+        const cap = state.capsules.find(c => c.id === target.dataset.id);
+        if (!cap) return;
+        cap.peeked = !cap.peeked;
+        saveState();
+        renderCapsules();
+      }
+
+      if (action === 'celebrate-bday') {
+        const bday = (state.birthdays || []).find(b => b.id === target.dataset.id);
+        if (!bday) return;
+        openCelebrationModal(bday, true);
+      }
+
+      if (action === 'delete-bday') {
+        state.birthdays = (state.birthdays || []).filter(b => b.id !== target.dataset.id);
+        saveState();
+        renderAll();
+        showToast('Birthday removed from list.');
+      }
+
+      if (action === 'hype-content') {
+        if (!requireLogin('Sign in to upvote must-watch picks (1 vote per member).')) return;
+        const item = (state.mustWatch || []).find(c => c.id === target.dataset.id);
+        if (!item) return;
+        item.hypers = item.hypers || [];
+        if (item.hypers.includes(state.currentUser)) {
+          showToast('Already upvoted as @' + state.currentUser + '.');
+          return;
+        }
+        item.hypers.push(state.currentUser);
+        item.hypes = (item.hypes || 0) + 1;
+        saveState();
+        renderContent();
+        animatePop(document.querySelector('[data-action="hype-content"][data-id="' + item.id + '"]'));
+      }
+
+      if (action === 'toggle-watched') {
+        const item = (state.mustWatch || []).find(c => c.id === target.dataset.id);
+        if (!item) return;
+        item.watched = !item.watched;
+        saveState();
+        renderContent();
+        showToast(item.watched ? 'Marked as watched.' : 'Moved back to watchlist.');
+      }
+
+      if (action === 'delete-content') {
+        state.mustWatch = (state.mustWatch || []).filter(c => c.id !== target.dataset.id);
+        saveState();
+        renderAll();
+        showToast('Removed from Must Watch.');
+      }
+
+      if (action === 'open-profile') {
+        openProfileModal(target.dataset.user);
+      }
+
+      if (action === 'dismiss-contact') {
+        state.contactMessages = (state.contactMessages || []).filter(m => m.id !== target.dataset.id);
+        saveState();
+        renderAll();
+        showToast('Message dismissed.');
+      }
+
+      if (action === 'admin-del-memory' && isAdminUser()) {
+        state.memories = state.memories.filter(m => m.id !== target.dataset.id);
+        saveState(); renderAll(); showToast('Memory deleted by Admin.');
+      }
+      if (action === 'admin-del-note' && isAdminUser()) {
+        state.notes = state.notes.filter(n => n.id !== target.dataset.id);
+        saveState(); renderAll(); showToast('Note deleted by Admin.');
+      }
+      if (action === 'admin-del-quote' && isAdminUser()) {
+        state.quotes = state.quotes.filter(q => q.id !== target.dataset.id);
+        saveState(); renderAll(); showToast('Quote deleted by Admin.');
+      }
+      if (action === 'admin-del-poll' && isAdminUser()) {
+        state.polls = state.polls.filter(p => p.id !== target.dataset.id);
+        saveState(); renderAll(); showToast('Poll deleted by Admin.');
+      }
+      if (action === 'admin-del-capsule' && isAdminUser()) {
+        state.capsules = state.capsules.filter(c => c.id !== target.dataset.id);
+        saveState(); renderAll(); showToast('Capsule deleted by Admin.');
+      }
+      if (action === 'admin-del-qna' && isAdminUser()) {
+        state.qna = (state.qna || []).filter(q => q.id !== target.dataset.id);
+        saveState(); renderAll(); showToast('Question deleted by Admin.');
+      }
+      if (action === 'admin-del-user' && isAdminUser()) {
+        const uname = target.dataset.user;
+        state.users = (state.users || []).filter(u => u.username !== uname || u.isAdmin);
+        saveState(); renderAll(); showToast('Member @' + uname + ' removed.');
+      }
+    });
+
+    document.getElementById('openAdminPanelBtn').addEventListener('click', openAdminModal);
+    document.getElementById('lockdownAdminBtn').addEventListener('click', openAdminModal);
+    document.getElementById('closeAdminModalBtn').addEventListener('click', () => {
+      document.getElementById('adminModal').classList.remove('open');
+    });
+    document.getElementById('adminModal').addEventListener('click', e => {
+      if (e.target.id === 'adminModal') e.target.classList.remove('open');
+    });
+    document.getElementById('closeAdminPinSetupBtn').addEventListener('click', () => {
+      document.getElementById('adminPinSetupModal').classList.remove('open');
+    });
+    document.getElementById('adminPinSetupModal').addEventListener('click', e => {
+      if (e.target.id === 'adminPinSetupModal') e.target.classList.remove('open');
+    });
+    document.getElementById('adminPinSetupForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const pin = document.getElementById('setupAdminPin').value.trim();
+      const confirmPin = document.getElementById('setupAdminPinConfirm').value.trim();
+      const errEl = document.getElementById('adminPinSetupError');
+      if (pin.length < 4 || pin.length > 12) {
+        errEl.textContent = 'Admin PIN must be 4–12 characters.';
+        errEl.style.display = 'block';
+        return;
+      }
+      if (pin !== confirmPin) {
+        errEl.textContent = 'PINs do not match. Try again.';
+        errEl.style.display = 'block';
+        return;
+      }
+      let admin = (state.users || []).find(u => u.username === 'bhargab');
+      if (!admin) {
+        admin = getDefaultState().users[0];
+        state.users.unshift(admin);
+      }
+      admin.pinHash = hashPin('bhargab', pin);
+      state.adminPinSet = true;
+      state.currentUser = 'bhargab';
+      saveState();
+      document.getElementById('adminPinSetupModal').classList.remove('open');
+      renderAll();
+      showToast('Admin PIN set. Welcome, Bhargab.');
+      openAdminModal();
+    });
+
+    document.getElementById('toggleLockdownBtn').addEventListener('click', () => {
+      if (!isAdminUser()) return;
+      state.siteLocked = !state.siteLocked;
+      saveState();
+      renderAll();
+      showToast(state.siteLocked ? 'Read-only lockdown enabled.' : 'Lockdown disabled. Posting reopened.');
+    });
+
+    document.getElementById('adminPinForm').addEventListener('submit', e => {
+      e.preventDefault();
+      if (!isAdminUser()) return;
+      const newPin = document.getElementById('newAdminPin').value.trim();
+      if (newPin.length < 4) return;
+      const admin = (state.users || []).find(u => u.username === state.currentUser);
+      if (admin) {
+        admin.pinHash = hashPin(admin.username, newPin);
+        state.adminPinSet = true;
+        saveState();
+        document.getElementById('adminPinForm').reset();
+        showToast('Admin PIN updated.');
+      }
+    });
+
+    document.getElementById('qnaFilters').addEventListener('click', e => {
+      const btn = e.target.closest('[data-qfilter]');
+      if (!btn) return;
+      state.qnaFilter = btn.dataset.qfilter;
+      saveState();
+      renderQna();
+      animateActiveCards();
+    });
+
+    document.getElementById('qnaForm').addEventListener('submit', e => {
+      e.preventDefault();
+      if (!checkPostingAllowed()) return;
+      const category = document.getElementById('qnaCategory').value;
+      const asker = document.getElementById('qnaAsker').value.trim() || (state.currentUser ? '@' + state.currentUser : 'Anonymous');
+      const question = document.getElementById('qnaQuestion').value.trim();
+      if (!question) return;
+      state.qna = state.qna || [];
+      state.qna.unshift({
+        id: 'qna-' + Date.now(),
+        category,
+        asker,
+        question,
+        date: 'Just now',
+        answers: []
+      });
+      state.qnaFilter = 'All';
+      saveState();
+      document.getElementById('qnaForm').reset();
+      renderAll();
+      animateActiveCards();
+      showToast('Question posted to Q&A Board.');
+    });
+
+    document.getElementById('qnaList').addEventListener('submit', e => {
+      const form = e.target.closest('[data-qna-reply]');
+      if (!form) return;
+      e.preventDefault();
+      if (!checkPostingAllowed()) return;
+      const q = (state.qna || []).find(item => item.id === form.dataset.qnaReply);
+      const input = form.querySelector('input');
+      const text = input && input.value.trim();
+      if (!q || !text) return;
+      const adminFlag = isAdminUser();
+      q.answers = q.answers || [];
+      q.answers.push({
+        id: 'ans-' + Date.now(),
+        author: adminFlag ? 'Bhargab' : (state.currentUser ? '@' + state.currentUser : 'Squad Member'),
+        isAdmin: adminFlag,
+        text,
+        time: 'Just now'
+      });
+      saveState();
+      renderAll();
+      showToast('Answer posted.');
+    });
+
+    document.getElementById('footerCreditsBtn').addEventListener('click', () => {
+      switchTab('credits');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    document.getElementById('contactForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('contactName').value.trim();
+      const topic = document.getElementById('contactTopic').value;
+      const reply = document.getElementById('contactReply').value.trim();
+      const message = document.getElementById('contactMessage').value.trim();
+      if (!name || !message) return;
+      state.contactMessages = state.contactMessages || [];
+      state.contactMessages.unshift({
+        id: 'msg-' + Date.now(),
+        name,
+        topic,
+        reply,
+        message,
+        time: new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })
+      });
+      saveState();
+      document.getElementById('contactForm').reset();
+      renderAll();
+      showToast('Message sent to Bhargab.');
+    });
+
+    document.getElementById('openMyProfileBtn').addEventListener('click', () => {
+      if (state.currentUser) {
+        openProfileModal(state.currentUser);
+      } else {
+        openAuthModal('Sign in to view and edit your member profile and badges.');
+      }
+    });
+
+    document.getElementById('membersCtaBtn').addEventListener('click', () => {
+      if (state.currentUser) {
+        openProfileModal(state.currentUser);
+      } else {
+        openAuthModal('Sign in or create a squad handle to unlock badges and edit your profile.');
+      }
+    });
+
+    document.getElementById('closeProfileModalBtn').addEventListener('click', () => {
+      activeProfileUser = null;
+      document.getElementById('profileModal').classList.remove('open');
+    });
+
+    document.getElementById('profileModal').addEventListener('click', e => {
+      if (e.target.id === 'profileModal') {
+        activeProfileUser = null;
+        document.getElementById('profileModal').classList.remove('open');
+      }
+    });
+
+    document.getElementById('profileEditForm').addEventListener('submit', e => {
+      e.preventDefault();
+      if (!state.currentUser) return;
+      const user = (state.users || []).find(u => u.username === state.currentUser);
+      if (!user) return;
+      user.displayName = document.getElementById('editDisplayName').value.trim() || user.username;
+      user.roleTitle = document.getElementById('editRoleTitle').value.trim() || 'Squad Member';
+      user.bio = document.getElementById('editBio').value.trim();
+      user.favoriteQuote = document.getElementById('editQuote').value.trim();
+      saveState();
+      renderAll();
+      showToast('Profile updated.');
+    });
+
+    document.getElementById('menuToggleBtn').addEventListener('click', () => {
+      const isOpen = document.getElementById('navDrawer').classList.contains('open');
+      if (isOpen) closeNavDrawer(); else openNavDrawer();
+    });
+    document.getElementById('closeDrawerBtn').addEventListener('click', closeNavDrawer);
+    document.getElementById('navDrawerBackdrop').addEventListener('click', closeNavDrawer);
+
+    document.getElementById('contentFilters').addEventListener('click', e => {
+      const btn = e.target.closest('[data-ctype]');
+      if (!btn) return;
+      state.contentFilter = btn.dataset.ctype;
+      saveState();
+      renderContent();
+      animateActiveCards();
+    });
+
+    document.getElementById('contentForm').addEventListener('submit', e => {
+      e.preventDefault();
+      if (!checkPostingAllowed()) return;
+      const title = document.getElementById('contentTitle').value.trim();
+      const type = document.getElementById('contentType').value;
+      const tag = document.getElementById('contentTag').value;
+      const link = document.getElementById('contentLink').value.trim();
+      const reason = document.getElementById('contentReason').value.trim();
+      if (!title || !reason) return;
+      state.mustWatch = state.mustWatch || [];
+      state.mustWatch.unshift({
+        id: 'cw-' + Date.now(),
+        title,
+        type,
+        tag,
+        link,
+        reason,
+        author: state.currentUser ? '@' + state.currentUser : 'Squad Member',
+        date: 'Just now',
+        hypes: 1,
+        hypers: state.currentUser ? [state.currentUser] : [],
+        watched: false
+      });
+      state.contentFilter = 'All';
+      saveState();
+      document.getElementById('contentForm').reset();
+      renderAll();
+      animateActiveCards();
+      showToast('Added to Must Watch!');
+    });
+
+    document.getElementById('bannerCelebrateBtn').addEventListener('click', () => {
+      const todays = getTodaysBirthdays();
+      openCelebrationModal(todays[0] || null, true);
+    });
+
+    document.getElementById('bannerViewBirthdaysBtn').addEventListener('click', () => {
+      switchTab('birthdays');
+    });
+
+    document.getElementById('toggleSongBtn').addEventListener('click', () => {
+      if (songPlaying) {
+        stopBirthdaySong();
+      } else {
+        playBirthdaySong();
+      }
+    });
+
+    document.getElementById('replayConfettiBtn').addEventListener('click', () => {
+      launchConfettiBurst(130);
+      if (canAnimate()) {
+        window.anime.animate('#cakeStage', {
+          scale: [1.18, 1],
+          duration: 460,
+          ease: window.anime.spring({ mass: 0.8, stiffness: 260, damping: 14 })
+        });
+      }
+    });
+
+    document.getElementById('closeCelebrationBtn').addEventListener('click', closeCelebrationModal);
+
+    document.getElementById('celebrationModal').addEventListener('click', e => {
+      if (e.target.id === 'celebrationModal') closeCelebrationModal();
+    });
+
+    document.getElementById('birthdaysList').addEventListener('submit', e => {
+      const form = e.target.closest('[data-wish-form]');
+      if (!form) return;
+      e.preventDefault();
+      const bday = (state.birthdays || []).find(b => b.id === form.dataset.wishForm);
+      const input = form.querySelector('input');
+      const text = input && input.value.trim();
+      if (!bday || !text) return;
+      bday.wishes = bday.wishes || [];
+      bday.wishes.push({
+        id: 'w-' + Date.now(),
+        author: state.currentUser ? '@' + state.currentUser : 'Squad Member',
+        text,
+        time: 'Just now'
+      });
+      saveState();
+      renderBirthdays();
+      launchConfettiBurst(60);
+      showToast('Birthday wish posted!');
+    });
+
+    document.getElementById('birthdayForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('bdayName').value.trim();
+      const handle = document.getElementById('bdayHandle').value.trim().replace(/^@/, '');
+      const dateVal = document.getElementById('bdayDate').value;
+      const note = document.getElementById('bdayNote').value.trim();
+      if (!name || !dateVal) return;
+      const parts = dateVal.split('-');
+      const birthYear = Number(parts[0]) || null;
+      const monthDay = parts[1] + '-' + parts[2];
+      const newBday = {
+        id: 'bday-' + Date.now(),
+        name,
+        handle,
+        monthDay,
+        birthYear,
+        note,
+        wishes: []
+      };
+      state.birthdays = state.birthdays || [];
+      state.birthdays.push(newBday);
+      saveState();
+      document.getElementById('birthdayForm').reset();
+      renderAll();
+      animateActiveCards();
+      if (daysUntilBirthday(monthDay) === 0) {
+        showToast("It's " + name + "'s birthday today!");
+        openCelebrationModal(newBday, true);
+      } else {
+        showToast(name + ' added to the birthday list.');
+      }
+    });
+
+    // Modals
+    document.getElementById('openAddMemoryBtn').addEventListener('click', () => {
+      document.getElementById('addMemoryModal').classList.add('open');
+      animateModalOpen('addMemoryModal');
+    });
+    document.getElementById('closeAddMemoryBtn').addEventListener('click', () => {
+      document.getElementById('addMemoryModal').classList.remove('open');
+    });
+    document.getElementById('closeLightboxBtn').addEventListener('click', () => {
+      activeLightboxId = null;
+      document.getElementById('lightboxModal').classList.remove('open');
+    });
+    document.getElementById('openResetModalBtn').addEventListener('click', () => {
+      document.getElementById('resetModal').classList.add('open');
+      animateModalOpen('resetModal');
+    });
+    ['closeResetModalBtn', 'cancelResetBtn'].forEach(id => {
+      document.getElementById(id).addEventListener('click', () => {
+        document.getElementById('resetModal').classList.remove('open');
+      });
+    });
+    document.getElementById('confirmResetBtn').addEventListener('click', () => {
+      state = getDefaultState();
+      saveState();
+      document.getElementById('resetModal').classList.remove('open');
+      renderAll();
+      playIntroChoreography();
+      showToast('Local archive reset.');
+    });
+
+    ['addMemoryModal', 'lightboxModal', 'resetModal', 'authModal'].forEach(id => {
+      document.getElementById(id).addEventListener('click', e => {
+        if (e.target.id === id) {
+          e.target.classList.remove('open');
+          if (id === 'lightboxModal') activeLightboxId = null;
+        }
+      });
+    });
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        ['addMemoryModal', 'lightboxModal', 'resetModal', 'authModal', 'profileModal', 'adminModal', 'adminPinSetupModal'].forEach(id => {
+          document.getElementById(id).classList.remove('open');
+        });
+        closeCelebrationModal();
+        closeNavDrawer();
+        activeLightboxId = null;
+        activeProfileUser = null;
+        return;
+      }
+      const tag = (e.target && e.target.tagName || '').toLowerCase();
+      if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+      const tabKeys = { '1': 'memories', '2': 'content', '3': 'notes', '4': 'quotes', '5': 'polls', '6': 'capsule', '7': 'birthdays', '8': 'members', '9': 'qna', '0': 'credits' };
+      if (tabKeys[e.key]) {
+        switchTab(tabKeys[e.key]);
+      } else if (e.key === '/') {
+        e.preventDefault();
+        switchTab('memories');
+        document.getElementById('memorySearch').focus();
+      } else if (e.key.toLowerCase() === 'n') {
+        e.preventDefault();
+        document.getElementById('addMemoryModal').classList.add('open');
+        animateModalOpen('addMemoryModal');
+      }
+    });
+
+    // Forms
+    document.getElementById('memoryForm').addEventListener('submit', e => {
+      e.preventDefault();
+      if (!checkPostingAllowed()) return;
+      const title = document.getElementById('memTitle').value.trim();
+      const category = document.getElementById('memCategory').value;
+      const author = document.getElementById('memAuthor').value.trim() || (state.currentUser ? '@' + state.currentUser : 'Squad Member');
+      const caption = document.getElementById('memCaption').value.trim();
+      const fileInput = document.getElementById('memPhotoFile');
+      if (!title || !caption) return;
+
+      const finishAdd = (imgSrc) => {
+        state.memories.unshift({
+          id: 'mem-' + Date.now(),
+          title,
+          category,
+          author,
+          date: new Date().toISOString().slice(0, 10),
+          image: imgSrc,
+          caption,
+          reactions: { legend: 1, core: 0, cursed: 0, laugh: 0 },
+          reactors: { legend: state.currentUser ? [state.currentUser] : [], core: [], cursed: [], laugh: [] },
+          comments: []
+        });
+        state.activeTab = 'memories';
+        state.memoryCategory = 'All';
+        saveState();
+        renderAll();
+        animateActiveCards();
+        document.getElementById('memoryForm').reset();
+        document.getElementById('addMemoryModal').classList.remove('open');
+        showToast('Memory pinned to the wall.');
+      };
+
+      const file = fileInput.files && fileInput.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            try {
+              const maxW = 900;
+              const scale = img.width > maxW ? maxW / img.width : 1;
+              const canvas = document.createElement('canvas');
+              canvas.width = Math.round(img.width * scale);
+              canvas.height = Math.round(img.height * scale);
+              canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+              finishAdd(canvas.toDataURL('image/jpeg', 0.78));
+            } catch (err) {
+              finishAdd(reader.result);
+            }
+          };
+          img.onerror = () => finishAdd(reader.result);
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      } else {
+        finishAdd(DEFAULT_MEMORY_IMAGE);
+      }
+    });
+
+    document.getElementById('commentForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const mem = state.memories.find(m => m.id === activeLightboxId);
+      const body = document.getElementById('commentBody').value.trim();
+      const author = document.getElementById('commentAuthor').value.trim() || (state.currentUser ? '@' + state.currentUser : 'Anonymous');
+      if (!mem || !body) return;
+      mem.comments.push({ id: 'c-' + Date.now(), author, text: body, time: 'Just now' });
+      saveState();
+      document.getElementById('commentBody').value = '';
+      renderLightbox();
+      renderMemories();
+      showToast('Comment added.');
+    });
+
+    document.getElementById('noteForm').addEventListener('submit', e => {
+      e.preventDefault();
+      if (!checkPostingAllowed()) return;
+      const body = document.getElementById('noteBody').value.trim();
+      const stamp = document.getElementById('noteStamp').value;
+      const veiled = document.getElementById('noteVeiled').checked;
+      if (!body) return;
+      state.notes.unshift({
+        id: 'note-' + Date.now(),
+        stamp,
+        body,
+        veiled,
+        revealed: !veiled,
+        cosigns: 1,
+        cosigners: state.currentUser ? [state.currentUser] : [],
+        date: 'Just now'
+      });
+      state.noteFilter = 'All';
+      saveState();
+      document.getElementById('noteForm').reset();
+      renderAll();
+      animateActiveCards();
+      showToast('Anonymous note dropped.');
+    });
+
+    document.getElementById('shuffleQuoteBtn').addEventListener('click', () => {
+      if (state.quotes.length < 2) return;
+      state.featuredQuoteIndex = (state.featuredQuoteIndex + 1) % state.quotes.length;
+      renderQuotes();
+      if (canAnimate()) {
+        window.anime.animate('#featuredQuoteText', { opacity: [0, 1], translateY: [10, 0], duration: 360, ease: 'outQuad' });
+      }
+    });
+
+    document.getElementById('quoteForm').addEventListener('submit', e => {
+      e.preventDefault();
+      if (!checkPostingAllowed()) return;
+      const text = document.getElementById('quoteText').value.trim();
+      const speaker = document.getElementById('quoteSpeaker').value.trim();
+      const context = document.getElementById('quoteContext').value.trim();
+      if (!text || !speaker) return;
+      state.quotes.unshift({ id: 'q-' + Date.now(), text, speaker, context, votes: 1, voters: state.currentUser ? [state.currentUser] : [] });
+      state.featuredQuoteIndex = 0;
+      saveState();
+      document.getElementById('quoteForm').reset();
+      renderAll();
+      animateActiveCards();
+      showToast('Quote logged in Hall of Fame.');
+    });
+
+    document.getElementById('pollForm').addEventListener('submit', e => {
+      e.preventDefault();
+      if (!checkPostingAllowed()) return;
+      const question = document.getElementById('pollQuestion').value.trim();
+      const lines = document.getElementById('pollOptions').value.split('\n').map(s => s.trim()).filter(Boolean).slice(0, 5);
+      if (!question || lines.length < 2) {
+        showToast('Enter a question and at least 2 options.');
+        return;
+      }
+      state.polls.unshift({
+        id: 'poll-' + Date.now(),
+        question,
+        options: lines.map((text, idx) => ({ id: 'opt-' + Date.now() + '-' + idx, text, votes: 0 })),
+        voters: {}
+      });
+      saveState();
+      document.getElementById('pollForm').reset();
+      renderAll();
+      animatePollBars();
+      showToast('Squad poll is live.');
+    });
+
+    document.getElementById('capsuleForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const title = document.getElementById('capsuleTitle').value.trim();
+      const unlockDate = document.getElementById('capsuleDate').value;
+      const author = document.getElementById('capsuleAuthor').value.trim() || (state.currentUser ? '@' + state.currentUser : 'Squad Member');
+      const message = document.getElementById('capsuleMessage').value.trim();
+      if (!title || !unlockDate || !message) return;
+      state.capsules.unshift({ id: 'cap-' + Date.now(), title, unlockDate, author, message, peeked: false });
+      saveState();
+      document.getElementById('capsuleForm').reset();
+      renderAll();
+      animateActiveCards();
+      showToast('Time capsule sealed.');
+    });
+
+    document.getElementById('exportJsonBtn').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'gangleaders-archive-backup.json';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast('Archive JSON exported.');
+    });
+
+    document.getElementById('importJsonInput').addEventListener('change', e => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const imported = JSON.parse(reader.result);
+          if (!imported || !Array.isArray(imported.memories)) {
+            showToast('Invalid archive JSON file.');
+            return;
+          }
+          state = Object.assign(getDefaultState(), imported);
+          saveState();
+          renderAll();
+          playIntroChoreography();
+          showToast('Archive imported successfully.');
+        } catch (err) {
+          showToast('Could not read JSON file.');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    });
+
+    const defaultDate = new Date();
+    defaultDate.setDate(defaultDate.getDate() + 30);
+    document.getElementById('capsuleDate').value = defaultDate.toISOString().slice(0, 10);
+
+    renderAll();
+    syncMotionButton();
+    initSupabaseSync();
+    try { playIntroChoreography(); } catch (e) {}
+    if (getTodaysBirthdays().length > 0 && canAnimate()) {
+      setTimeout(() => {
+        launchConfettiBurst(85);
+        window.anime.animate('#birthdayBanner', {
+          opacity: [0, 1],
+          translateY: [-10, 0],
+          duration: 560,
+          ease: 'outExpo'
+        });
+      }, 450);
+    }
+  </script>
+</body>
+</html>
